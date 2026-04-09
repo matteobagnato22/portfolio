@@ -81,7 +81,6 @@ export const marqueeSecondary = [
   'Vite',
   'Tailwind CSS',
   'JUnit 5',
-  'Testcontainers',
 ];
 
 export const projects: Project[] = [
