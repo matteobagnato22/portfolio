@@ -16,14 +16,17 @@ export function Hero() {
           Fullstack Software Developer
         </div>
         <h1 className="hero-name">
-          <span className="glitch-wrap">
-            <span className="word">Matteo</span>
-            <span className="glitch-layer" aria-hidden="true">
-              Matteo
+          <span className="hero-line">
+            <span className="glitch-wrap">
+              <span className="word">Matteo</span>
+              <span className="glitch-layer" aria-hidden="true">
+                Matteo
+              </span>
             </span>
           </span>
-          <br />
-          <span className="word-accent">Bagnato.</span>
+          <span className="hero-line">
+            <span className="word-accent">Bagnato.</span>
+          </span>
         </h1>
         <div className="hero-typewriter">
           <span>{typedText}</span>

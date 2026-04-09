@@ -17,7 +17,7 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="section section-surface">
       <div className="container">
-        <SectionHeader label="Portfolio" title={'Progetti che\nlasciano il segno.'} />
+        <SectionHeader label="Portfolio" title={'Progetti personali'} />
         <div className="projects-grid">
           {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} delay={index + 1} />

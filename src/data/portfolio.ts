@@ -43,42 +43,40 @@ export const skillBars: SkillBar[] = [
 
 export const architectureItems = [
   'Monolitico',
-  'Microservizi',
-  'Event Driven',
-  'Domain-Driven Design',
-  'RESTful / GraphQL',
+  'Modulare (moduli applicativi)',
+  'BPM / Workflow (Camunda)',
+  'RESTful API',
+  'Integrazioni con sistemi esterni',
 ];
 
 export const devopsTools = [
   'Docker',
-  'Kubernetes',
-  'GitHub Actions',
+  'Docker Compose',
+  'GitLab CI / Jenkins',
+  'Nginx',
 ];
 
 export const testingTools = [
   'JUnit 5',
   'Mockito',
   'Testcontainers',
-  'Vitest',
-  'React Testing Library',
 ];
 
 export const marqueePrimary = [
-  'Java 21',
+  'Java 17',
   'Spring Boot',
-  'React 18',
+  'React',
   'TypeScript',
   'PostgreSQL',
   'Docker',
   'Git',
-  'Node.js',
-  'GraphQL',
 ];
 
 export const marqueeSecondary = [
   'Spring Security',
+  'Camunda',
+  'SQL Avanzato',
   'Kafka',
-  'Redis',
   'Next.js',
   'Vite',
   'Tailwind CSS',
@@ -92,26 +90,26 @@ export const projects: Project[] = [
     title: 'FinanceFlow',
     kind: 'Fullstack',
     description:
-      'Piattaforma SaaS con architettura monolitica. Backend Java/Spring Boot, frontend React TS e design system custom.',
-    tech: ['Java 21', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'Docker'],
+        'Applicazione per la gestione delle spese personali con supporto a contanti, carte e transazioni ricorrenti. Backend Java/Spring Boot, frontend React + TypeScript e persistenza PostgreSQL.',
+    tech: ['Java 17', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'Docker'],
     href: '#',
   },
   {
     id: '02',
-    title: 'Nome Progetto Beta',
+    title: 'Leave Manager API',
     kind: 'Backend',
     description:
-      'API RESTful ad alta disponibilita per sistema di gestione ordini. Pattern CQRS, event sourcing con Kafka, caching Redis e pipeline CI/CD su AWS ECS.',
-    tech: ['Java', 'Spring Boot', 'Kafka', 'Redis', 'AWS', 'Terraform'],
+        'API REST per la gestione di ferie e permessi con calcolo automatico del residuo, esclusione festività e validazione delle richieste. Progettata con logica di dominio chiara e gestione dei casi limite.',
+    tech: ['Java', 'Spring Boot', 'PostgreSQL', 'Docker'],
     href: '#',
   },
   {
     id: '03',
-    title: 'Nome Progetto Gamma',
+    title: 'Flowboard Timeline',
     kind: 'Frontend',
     description:
-      'Dashboard analytics real-time con visualizzazioni D3.js, filtri interattivi, export multi-formato e design system con 40+ componenti riusabili e test E2E Playwright.',
-    tech: ['React 18', 'TypeScript', 'D3.js', 'Vite', 'Playwright'],
+        'Timeline interattiva per visualizzare esperienze e progetti con filtri dinamici, animazioni smooth e gestione dello stato lato client. Focus su UX, performance e componenti riutilizzabili.',
+    tech: ['React', 'TypeScript', 'Framer Motion', 'Vite'],
     href: '#',
   },
 ];
@@ -130,7 +128,6 @@ export const experiences: Experience[] = [
 
 export const contactLinks: ContactLink[] = [
   { label: 'Email', href: 'mailto:matteobagnato22@gmail.com' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/tuoprofilo', external: true },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/matteo-bagnato/', external: true },
   { label: 'GitHub', href: 'https://github.com/matteobagnato22', external: true },
-  { label: 'Download CV', href: '#', external: false },
 ];

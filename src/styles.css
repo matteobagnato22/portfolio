@@ -292,13 +292,24 @@ canvas {
   margin: 0;
   font-size: clamp(3.8rem, 10vw, 9rem);
   font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.05em;
+  line-height: 1;
+  padding: 0.04em 0.06em 0.1em;
   animation: fadeUp 1s 0.4s forwards;
 }
 
+.hero-line {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding-inline: 0.04em;
+  line-height: 1.1;
+}
+
 .word,
+.word-accent,
 .glitch-layer {
+  display: inline-block;
   background: linear-gradient(160deg, #fff 0%, rgba(255, 255, 255, 0.45) 100%);
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -313,6 +324,7 @@ canvas {
 .glitch-wrap {
   position: relative;
   display: inline-block;
+  padding-inline: 0.04em 0.06em;
 }
 
 .glitch-layer {

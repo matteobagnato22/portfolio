@@ -38,7 +38,6 @@ export function SkillsSection() {
               "Il codice viene letto molto piu spesso di quanto venga scritto.
               <em> Scrivilo per le persone</em>, non per il compilatore."
             </p>
-            <p className="quote-attr">Principio guida quotidiano</p>
           </article>
 
           <article data-reveal className="bento-card b3 reveal">

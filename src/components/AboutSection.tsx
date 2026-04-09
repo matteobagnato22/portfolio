@@ -9,19 +9,21 @@ export function AboutSection() {
         <div className="about-grid">
           <div data-reveal className="about-bio reveal reveal-delay-1">
             <p>
-              Sono uno sviluppatore software con una solida base su{' '}
-              <strong>Java &amp; Spring Boot</strong> per architetture backend scalabili e{' '}
-              <strong>React + TypeScript</strong> per interfacce utente che funzionano davvero.
+              Sono uno sviluppatore software con focus su <strong>Java &amp; Spring Boot</strong> lato backend e{' '}
+              <strong>React + TypeScript</strong> lato frontend. Lavoro principalmente su applicazioni
+              enterprise, dove oltre a sviluppare nuove funzionalità mi capita spesso di mettere mano a
+              codice esistente e migliorarlo.
             </p>
+
             <p>
-              Credo nel <strong>clean code</strong>, nei test automatizzati e nel fatto che ogni
-              decisione tecnica debba avere un perche. Ho lavorato su sistemi in produzione con
-              milioni di richieste al giorno e su side project che mi hanno insegnato piu di
-              qualsiasi corso.
+              Mi piace capire come funzionano davvero le cose: dalle query SQL fino ai flussi applicativi.
+              Negli ultimi progetti ho lavorato su integrazioni, ottimizzazioni e rilasci in ambienti reali,
+              dove stabilità e performance fanno la differenza.
             </p>
+
             <p>
-              Sono di <strong>Roma</strong>, lavoro in remoto e sono sempre disponibile per una
-              buona conversazione tecnica.
+              Fuori dal lavoro continuo a sperimentare con progetti personali. Sono di <strong>Roma</strong> e
+              quando capita mi fa sempre piacere confrontarmi su idee, codice o soluzioni.
             </p>
           </div>
           <div data-reveal className="stat-grid reveal reveal-delay-2">
