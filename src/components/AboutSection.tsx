@@ -5,7 +5,7 @@ export function AboutSection() {
   return (
     <section id="about" className="section section-surface">
       <div className="container">
-        <SectionHeader label="Chi sono" title={'Ingegneria solida.\nDesign che respira.'} />
+        <SectionHeader label="Chi sono" title={'Sviluppatore software.\nApplicazioni che funzionano.'} />
         <div className="about-grid">
           <div data-reveal className="about-bio reveal reveal-delay-1">
             <p>
