@@ -1,4 +1,4 @@
-import { typewriterPhrases } from '../data/portfolio';
+import { heroText, typewriterPhrases } from '../data/texts';
 import { useHeroParticles } from '../hooks/useHeroParticles';
 import { useTypewriter } from '../hooks/useTypewriter';
 
@@ -13,19 +13,19 @@ export function Hero() {
       <div className="hero-content">
         <div className="hero-chip">
           <span>✦</span>
-          Fullstack Software Developer
+          {heroText.roleChip}
         </div>
         <h1 className="hero-name">
           <span className="hero-line">
             <span className="glitch-wrap">
-              <span className="word">Matteo</span>
+              <span className="word">{heroText.firstName}</span>
               <span className="glitch-layer" aria-hidden="true">
-                Matteo
+                {heroText.firstName}
               </span>
             </span>
           </span>
           <span className="hero-line">
-            <span className="word-accent">Bagnato.</span>
+            <span className="word-accent">{heroText.lastName}</span>
           </span>
         </h1>
         <div className="hero-typewriter">
@@ -34,15 +34,15 @@ export function Hero() {
         </div>
         <div className="hero-cta">
           <a href="#projects" className="btn btn-primary">
-            Vedi i progetti
+            {heroText.ctaProjects}
           </a>
           <a href="#contact" className="btn btn-outline">
-            Parliamo ↗
+            {heroText.ctaContact}
           </a>
         </div>
       </div>
       <div className="hero-scroll">
-        <span>scroll</span>
+        <span>{heroText.scrollLabel}</span>
         <div className="scroll-bar" />
       </div>
     </section>

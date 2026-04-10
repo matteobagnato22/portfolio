@@ -1,14 +1,14 @@
-import { experiences } from '../data/portfolio';
+import { experiences, experienceSectionText } from '../data/texts';
 import { SectionHeader } from './SectionHeader';
 
 export function ExperienceSection() {
   return (
     <section id="experience" className="section section-bg">
       <div className="container">
-        <SectionHeader label="Carriera" title={'Il percorso\nprofessionale.'} />
+        <SectionHeader label={experienceSectionText.label} title={experienceSectionText.title} />
         <div className="exp-grid">
           <div data-reveal className="exp-years reveal-left">
-            <p className="timeline-label">TIMELINE</p>
+            <p className="timeline-label">{experienceSectionText.timelineLabel}</p>
             {experiences.map((experience) => (
               <div
                 key={experience.period}
@@ -27,7 +27,9 @@ export function ExperienceSection() {
               >
                 <div className="exp-meta">
                   <span className="exp-period">{experience.period}</span>
-                  {experience.active ? <span className="exp-badge">● in corso</span> : null}
+                  {experience.active ? (
+                    <span className="exp-badge">{experienceSectionText.activeBadge}</span>
+                  ) : null}
                 </div>
                 <div className="exp-role">{experience.role}</div>
                 <div className="exp-company">{experience.company}</div>

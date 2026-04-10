@@ -4,18 +4,19 @@ import {
   marqueePrimary,
   marqueeSecondary,
   skillBars,
+  skillsSectionText,
   testingTools,
-} from '../data/portfolio';
+} from '../data/texts';
 import { SectionHeader } from './SectionHeader';
 
 export function SkillsSection() {
   return (
     <section id="skills" className="section section-bg">
       <div className="container">
-        <SectionHeader label="Stack tecnico" title={'Strumenti che\npadroneggio.'} />
+        <SectionHeader label={skillsSectionText.label} title={skillsSectionText.title} />
         <div className="bento">
           <article data-reveal className="bento-card b1 reveal reveal-delay-1">
-            <p className="bento-title">Proficiency</p>
+            <p className="bento-title">{skillsSectionText.proficiencyTitle}</p>
             <div className="skill-bars" id="skill-bars">
               {skillBars.map((skill) => (
                 <div key={skill.label} className="sb-row">
@@ -34,14 +35,11 @@ export function SkillsSection() {
           </article>
 
           <article data-reveal className="bento-card b2 reveal reveal-delay-2 quote-card">
-            <p className="quote-text">
-              "Il codice viene letto molto piu spesso di quanto venga scritto.
-              <em> Scrivilo per le persone</em>, non per il compilatore."
-            </p>
+            <p className="quote-text" dangerouslySetInnerHTML={{ __html: skillsSectionText.quote }} />
           </article>
 
           <article data-reveal className="bento-card b3 reveal">
-            <p className="bento-title">Architetture</p>
+            <p className="bento-title">{skillsSectionText.architectureTitle}</p>
             <div className="arch-items">
               {architectureItems.map((item) => (
                 <div key={item} className="arch-item">
@@ -53,7 +51,7 @@ export function SkillsSection() {
           </article>
 
           <article data-reveal className="bento-card b4 reveal reveal-delay-1">
-            <p className="bento-title">DevOps &amp; Tools</p>
+            <p className="bento-title">{skillsSectionText.devopsTitle}</p>
             <div className="tech-cloud">
               {devopsTools.map((item) => (
                 <span key={item} className="t-pill">
@@ -64,7 +62,7 @@ export function SkillsSection() {
           </article>
 
           <article data-reveal className="bento-card b5 reveal reveal-delay-2">
-            <p className="bento-title">Testing</p>
+            <p className="bento-title">{skillsSectionText.testingTitle}</p>
             <div className="tech-cloud">
               {testingTools.map((item) => (
                 <span key={item} className="t-pill">

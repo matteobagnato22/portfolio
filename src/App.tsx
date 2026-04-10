@@ -9,7 +9,7 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
-import { navItems } from './data/portfolio';
+import { navItems } from './data/texts';
 import { useCursor } from './hooks/useCursor';
 import { useReveal } from './hooks/useReveal';
 import { useSkillBarAnimation } from './hooks/useSkillBarAnimation';

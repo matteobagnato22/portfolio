@@ -1,4 +1,4 @@
-import { tickerItems } from '../data/portfolio';
+import { tickerItems } from '../data/texts';
 
 export function CodeTicker() {
   const items = [...tickerItems, ...tickerItems];

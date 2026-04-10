@@ -1,4 +1,4 @@
-import { contactLinks } from '../data/portfolio';
+import { contactLinks, contactSectionText } from '../data/texts';
 import { SectionHeader } from './SectionHeader';
 
 export function ContactSection() {
@@ -7,11 +7,12 @@ export function ContactSection() {
       <div className="contact-bg" />
       <div className="container">
         <div data-reveal className="contact-inner reveal">
-          <SectionHeader centered label="Contatti" title={'Costruiamo\nqualcosa insieme.'} />
-          <p className="contact-subtitle">
-            Sono aperto a nuove collaborazioni e conversazioni interessanti.
-            Rispondo entro 24 ore.
-          </p>
+          <SectionHeader
+            centered
+            label={contactSectionText.label}
+            title={contactSectionText.title}
+          />
+          <p className="contact-subtitle">{contactSectionText.subtitle}</p>
           <div className="contact-links">
             {contactLinks.map((link) => (
               <a

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { projects } from '../data/portfolio';
+import { projects, projectsSectionText } from '../data/texts';
 import type { Project } from '../types';
 import { SectionHeader } from './SectionHeader';
 
@@ -17,7 +17,7 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="section section-surface">
       <div className="container">
-        <SectionHeader label="Portfolio" title={'Progetti personali'} />
+        <SectionHeader label={projectsSectionText.label} title={projectsSectionText.title} />
         <div className="projects-grid">
           {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} delay={index + 1} />
@@ -69,7 +69,11 @@ function ProjectCard({ project, delay }: ProjectCardProps) {
       />
       <div className="proj-header">
         <span className={`proj-tag ${getProjectTagClass(project.kind)}`}>{project.kind}</span>
-        <a href={project.href} className="proj-arrow" aria-label={`Apri ${project.title}`}>
+        <a
+          href={project.href}
+          className="proj-arrow"
+          aria-label={`${projectsSectionText.openProjectAriaLabel} ${project.title}`}
+        >
           ↗
         </a>
       </div>

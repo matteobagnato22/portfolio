@@ -1,3 +1,4 @@
+import { siteText } from '../data/texts';
 import type { NavItem } from '../types';
 
 type NavbarProps = {
@@ -9,7 +10,7 @@ export function Navbar({ items }: NavbarProps) {
     <nav className="site-nav">
       <a href="#hero" className="nav-logo">
         <span className="nav-logo-dot" />
-        MB.dev
+        {siteText.navLogo}
       </a>
       <ul className="nav-links">
         {items.map((item) => (

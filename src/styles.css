@@ -640,6 +640,10 @@ canvas {
   color: var(--text-muted);
 }
 
+.exp-desc {
+  margin: 1rem 0;
+}
+
 .arch-items,
 .tech-cloud,
 .proj-tech,
@@ -879,7 +883,7 @@ canvas {
 }
 
 .exp-company {
-  margin-bottom: 1rem;
+  margin-top: 0.35rem;
   color: var(--accent-2);
   font-size: 14px;
   font-weight: 500;
