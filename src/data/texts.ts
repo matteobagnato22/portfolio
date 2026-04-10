@@ -98,7 +98,7 @@ export const stats: Stat[] = [
   { value: '3+', label: 'Anni di esperienza' },
   { value: '6+', label: 'Progetti sviluppati' },
   { value: '∞', label: 'Caffè consumati' },
-  { value: '1', label: 'Bug in prod*' },
+  { value: '0', label: 'Bug in prod*' },
 ];
 
 export const architectureItems = [
