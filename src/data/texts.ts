@@ -11,7 +11,7 @@ export const heroText = {
   firstName: 'Matteo',
   lastName: 'Bagnato',
   ctaProjects: 'Guarda cosa ho fatto',
-  ctaContact: 'Scrivimi ↗',
+  ctaContact: 'Scrivimi ↗︎',
   scrollLabel: 'scroll',
 };
 
@@ -49,7 +49,7 @@ export const skillsSectionText = {
 
 export const projectsSectionText = {
   label: 'Portfolio',
-  title: 'Progetti (quelli che ho finito)',
+  title: 'Progetti personali',
   openProjectAriaLabel: 'Apri',
 };
 
@@ -82,23 +82,24 @@ export const typewriterPhrases = [
   'Risolvo problemi.',
 ];
 
+
 export const tickerItems = [
-  '@RestController public class UserController',
-  'const useStore = create<T>((set) => ({ ... }))',
-  '@Service public class OrderService implements IOrderService',
-  "type ApiResponse<T> = { data: T; status: 'ok' | 'error' }",
-  'SELECT u.*, o.total FROM users u JOIN orders o ON u.id = o.user_id',
-  'docker compose up --build -d',
-  '@KafkaListener(topics = "order-events")',
-  'git commit -m "feat: implement CQRS pattern for orders"',
-  '@Test givenValidUser_whenCreate_thenReturnCreated()',
+  "<span class='c'>@RestController</span> <span class='k'>public class</span> <span class='n'>UserController</span>",
+  "<span class='k'>const</span> <span class='n'>useStore</span> = <span class='c'>create&lt;T&gt;</span>((set) =&gt; ({ ... }))",
+  "<span class='c'>@Service</span> <span class='k'>public class</span> <span class='n'>OrderService</span> <span class='k'>implements</span> <span class='n'>IOrderService</span>",
+  "<span class='k'>type</span> <span class='n'>ApiResponse&lt;T&gt;</span> = { data: T; status: <span class='s'>'ok'</span> | <span class='s'>'error'</span> }",
+  "<span class='k'>SELECT</span> u.*, o.<span class='n'>total</span> <span class='k'>FROM</span> users u <span class='k'>JOIN</span> orders o <span class='k'>ON</span> u.id = o.user_id",
+  "<span class='k'>docker</span> compose up <span class='c'>--build -d</span>",
+  "<span class='c'>@KafkaListener</span>(topics = <span class='s'>\"order-events\"</span>)",
+  "<span class='k'>git</span> commit -m <span class='s'>\"feat: implement CQRS pattern for orders\"</span>",
+  "<span class='c'>@Test</span> <span class='n'>givenValidUser_whenCreate_thenReturnCreated</span>()",
 ];
 
+
 export const stats: Stat[] = [
-  { value: '3+', label: 'Anni di esperienza' },
-  { value: '6+', label: 'Progetti sviluppati' },
-  { value: '∞', label: 'Caffè consumati' },
-  { value: '0', label: 'Bug in prod*' },
+  { value: '3',sup: '+', label: 'Anni di esperienza' },
+  { value: '6',sup: '+', label: 'Progetti sviluppati' },
+  { value: '0',sup: '', label: 'Bug in prod*' },
 ];
 
 export const architectureItems = [

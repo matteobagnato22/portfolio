@@ -74,7 +74,7 @@ function ProjectCard({ project, delay }: ProjectCardProps) {
           className="proj-arrow"
           aria-label={`${projectsSectionText.openProjectAriaLabel} ${project.title}`}
         >
-          ↗
+            ↗︎
         </a>
       </div>
       <p className="proj-num">{project.id} —</p>

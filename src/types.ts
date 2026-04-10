@@ -5,6 +5,7 @@ export type NavItem = {
 
 export type Stat = {
   value: string;
+  sup: string
   label: string;
 };
 

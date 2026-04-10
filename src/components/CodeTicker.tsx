@@ -7,9 +7,11 @@ export function CodeTicker() {
     <div id="code-ticker">
       <div className="ticker-track">
         {items.map((item, index) => (
-          <span key={`${item}-${index}`} className="ticker-item">
-            {item}
-          </span>
+          <span
+            key={`${item}-${index}`}
+            className="ticker-item"
+            dangerouslySetInnerHTML={{ __html: item }}
+          />
         ))}
       </div>
     </div>
