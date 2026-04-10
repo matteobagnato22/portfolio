@@ -25,7 +25,7 @@ export const aboutSectionText = {
 
     'Mi interessa capire cosa c\'è <i> under the hood</i>: dalle query SQL ai flussi applicativi. Negli ultimi anni ho lavorato su integrazioni con la PA, ottimizzazioni e delivery, dove se qualcosa si rompe lo vedi subito.',
 
-    'Fuori dal lavoro continuo a smanettare su progetti personali. Vivo a <strong>Roma</strong>.',
+    'Fuori dal lavoro sviluppo progetti personali per sperimentare nuove soluzioni e strumenti.',
   ],
 };
 
@@ -100,13 +100,7 @@ export const stats: Stat[] = [
   { value: '∞', label: 'Caffè consumati' },
   { value: '0', label: 'Bug in prod*' },
 ];
-Sono uno sviluppatore software, principalmente backend con Java & Spring Boot, ma lavoro anche lato frontend con React + TypeScript quando serve.
 
-    Nel lavoro quotidiano sto su applicazioni enterprise, spesso già esistenti. Questo significa leggere codice scritto da altri, capirlo velocemente e sistemarlo: performance, bug, integrazioni, quello che serve per farlo funzionare meglio.
-
-    Mi interessa capire cosa c'è under the hood: dalle query SQL ai flussi applicativi. Negli ultimi anni ho lavorato su integrazioni con la PA, ottimizzazioni e delivery, dove se qualcosa si rompe lo vedi subito.
-
-Fuori dal lavoro sviluppo progetti personali per sperimentare nuove soluzioni e strumenti.
 export const architectureItems = [
   'Monolitico',
   'Modulare (moduli applicativi)',
