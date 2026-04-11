@@ -51,6 +51,7 @@ export const projectsSectionText = {
   label: 'Portfolio',
   title: 'Progetti personali',
   openProjectAriaLabel: 'Apri',
+  ctaTry: 'Esplora',
 };
 
 export const experienceSectionText = {
@@ -141,7 +142,7 @@ export const projects: Project[] = [
     title: 'FinanceFlow',
     kind: 'Fullstack',
     description:
-        'Mi serviva un\'app per tenere traccia dei miei soldi senza impazzire. L\'ho fatta. Backend solido in Java/Spring, frontend pulito in React/TS. I dati stanno al sicuro su PostgreSQL.',
+        'Gestionale per monitorare e tracciare le spese quotidiane.',
     tech: ['Java 17', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'Docker'],
     href: 'https://newdemo-financeflow.matteobagnato.dev/',
   },
@@ -150,16 +151,16 @@ export const projects: Project[] = [
     title: 'Leave Manager API',
     kind: 'Fullstack',
     description:
-        'Un\'API REST nuda e cruda per gestire ferie e permessi. Calcola i residui, salta le feste e valida le richieste senza battere ciglio. Tutta logica di dominio e zero scuse.',
+        'Applicativo di gestione per ferie e permessi. Tutto a colpo d\'occhio.',
     tech: ['Java', 'Spring Boot', 'PostgreSQL', 'Docker'],
     href: '#',
   },
   {
     id: '03',
-    title: 'SupportDesk - Ticketing System',
+    title: 'Ticketing System',
     kind: 'Fullstack',
     description:
-        'Un sistema di ticketing. Backend Spring Boot role based. Frontend React a doppia faccia: utente e dashboard admin.',
+        'Un sistema di ticketing. doppia faccia: utente e dashboard admin.',
     tech: ['Java', 'Spring Boot', 'Spring Security', 'React', 'TypeScript', 'PostgreSQL'],
     href: '#',
   },

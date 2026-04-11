@@ -69,13 +69,6 @@ function ProjectCard({ project, delay }: ProjectCardProps) {
       />
       <div className="proj-header">
         <span className={`proj-tag ${getProjectTagClass(project.kind)}`}>{project.kind}</span>
-        <a
-          href={project.href}
-          className="proj-arrow"
-          aria-label={`${projectsSectionText.openProjectAriaLabel} ${project.title}`}
-        >
-            ↗︎
-        </a>
       </div>
       <p className="proj-num">{project.id} —</p>
       <h3 className="proj-title">{project.title}</h3>
@@ -86,6 +79,11 @@ function ProjectCard({ project, delay }: ProjectCardProps) {
             {item}
           </span>
         ))}
+      </div>
+      <div className="proj-actions">
+        <a href={project.href} className="proj-cta btn btn-primary">
+          {projectsSectionText.ctaTry}
+        </a>
       </div>
     </article>
   );
