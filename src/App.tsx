@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { FinanceFlowProduct } from './pages/FinanceFlowProduct';
 import { AboutSection } from './components/AboutSection';
 import { CodeTicker } from './components/CodeTicker';
 import { ContactSection } from './components/ContactSection';
@@ -15,6 +16,10 @@ import { useReveal } from './hooks/useReveal';
 import { useSkillBarAnimation } from './hooks/useSkillBarAnimation';
 
 export default function App() {
+  if (window.location.pathname === '/financeflow') {
+    return <FinanceFlowProduct />;
+  }
+
   useCursor();
   useReveal();
   useSkillBarAnimation();

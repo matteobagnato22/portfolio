@@ -144,15 +144,15 @@ export const projects: Project[] = [
     description:
         'Gestionale per monitorare e tracciare le spese quotidiane.',
     tech: ['Java 17', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'Docker'],
-    href: 'https://newdemo-financeflow.matteobagnato.dev/',
+    href: '/financeflow',
   },
   {
     id: '02',
-    title: 'Leave Manager API',
+    title: 'leaveOS',
     kind: 'Fullstack',
     description:
         'Applicativo di gestione per ferie e permessi. Tutto a colpo d\'occhio.',
-    tech: ['Java', 'Spring Boot', 'PostgreSQL', 'Docker'],
+    tech: ['NodeJS', 'React', 'TypeScript', 'SQLite'],
     href: '#',
   },
   {
