@@ -105,7 +105,7 @@ export const stats: Stat[] = [
 
 export const architectureItems = [
   'Monolitico',
-  'Modulare (moduli applicativi)',
+  'Architettura a Microservizi',
   'BPM / Workflow (Camunda)',
   'RESTful API',
   'Integrazioni con sistemi esterni',
@@ -113,7 +113,7 @@ export const architectureItems = [
 
 export const devopsTools = ['Docker', 'Docker Compose', 'GitLab CI / Jenkins', 'Nginx'];
 
-export const testingTools = ['JUnit 5', 'Mockito', 'Testcontainers'];
+export const testingTools = ['JUnit 5', 'Mockito'];
 
 export const marqueePrimary = [
   'Java 17',
@@ -130,7 +130,7 @@ export const marqueeSecondary = [
   'Camunda',
   'SQL Avanzato',
   'Kafka',
-  'Next.js',
+  'Node.js',
   'Vite',
   'Tailwind CSS',
   'JUnit 5',
@@ -148,12 +148,12 @@ export const projects: Project[] = [
   },
   {
     id: '02',
-    title: 'leaveOS',
+    title: 'LeaveManager',
     kind: 'Fullstack',
     description:
         'Applicativo di gestione per ferie e permessi. Tutto a colpo d\'occhio.',
-    tech: ['NodeJS', 'React', 'TypeScript', 'SQLite'],
-    href: '#',
+    tech: ['NodeJS', 'React', 'TypeScript', 'PostgreSQL'],
+    href: 'https://leavemanager.matteobagnato.dev/',
   },
   {
     id: '03',
