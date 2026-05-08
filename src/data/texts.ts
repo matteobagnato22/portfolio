@@ -145,6 +145,12 @@ export const projects: Project[] = [
         'Gestionale per monitorare e tracciare le spese quotidiane.',
     tech: ['Java 17', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'Docker'],
     href: '/financeflow',
+    commits: [
+      { hash: 'a1f2c8e', tag: 'v1.2', message: 'feat: report mensile con export PDF' },
+      { hash: '7d34b91', message: 'perf: query aggregate con index su date_idx' },
+      { hash: 'c92ee04', message: 'fix: timezone su transazioni pre-mezzanotte' },
+      { hash: 'b1e7a32', tag: 'v1.0', message: 'init: API REST + dashboard React' },
+    ],
   },
   {
     id: '02',
@@ -154,6 +160,12 @@ export const projects: Project[] = [
         'Applicativo di gestione per ferie e permessi. Tutto a colpo d\'occhio.',
     tech: ['NodeJS', 'React', 'TypeScript', 'PostgreSQL'],
     href: 'https://leavemanager.matteobagnato.dev/',
+    commits: [
+      { hash: '4e8d2a1', tag: 'live', message: 'feat: calendario condiviso team' },
+      { hash: 'f0bc619', message: 'feat: notifiche email su approvazione' },
+      { hash: '2a91c4d', message: 'refactor: state management con zustand' },
+      { hash: '9b1e08f', message: 'init: schema DB + auth JWT' },
+    ],
   },
   {
     id: '03',
@@ -163,6 +175,12 @@ export const projects: Project[] = [
         'Un sistema di ticketing. doppia faccia: utente e dashboard admin.',
     tech: ['Java', 'Spring Boot', 'Spring Security', 'React', 'TypeScript', 'PostgreSQL'],
     href: '#',
+    commits: [
+      { hash: '6f3a8d2', tag: 'WIP', message: 'feat: priorità + SLA tracking' },
+      { hash: 'e4c19b7', message: 'feat: dashboard admin con filtri avanzati' },
+      { hash: '8d2a05c', message: 'feat: ruoli + permessi via Spring Security' },
+      { hash: '1b9e7f4', message: 'init: backend Spring Boot + frontend React' },
+    ],
   },
 ];
 

@@ -35,16 +35,31 @@ type ProjectCardProps = {
 
 function ProjectCard({ project, delay }: ProjectCardProps) {
   const [glowPosition, setGlowPosition] = useState({ x: '50%', y: '50%', opacity: 0 });
+  const [expanded, setExpanded] = useState(false);
+
+  const toggle = () => {
+    const transition = (
+      document as Document & {
+        startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+      }
+    ).startViewTransition;
+    if (typeof transition === 'function') {
+      transition.call(document, () => setExpanded((v) => !v));
+      return;
+    }
+    setExpanded((v) => !v);
+  };
 
   return (
     <article
       data-reveal
       data-tilt
-      className={`proj-card reveal reveal-delay-${delay}`}
+      data-cursor-code
+      className={`proj-card reveal reveal-delay-${delay} ${expanded ? 'expanded' : ''}`}
       onPointerMove={(event) => {
         const rect = event.currentTarget.getBoundingClientRect();
-        const rotateX = -(((event.clientY - rect.top) / rect.height - 0.5) * 9);
-        const rotateY = ((event.clientX - rect.left) / rect.width - 0.5) * 9;
+        const rotateX = -(((event.clientY - rect.top) / rect.height - 0.5) * 7);
+        const rotateY = ((event.clientX - rect.left) / rect.width - 0.5) * 7;
         event.currentTarget.style.transform = `perspective(800px) rotateY(${rotateY}deg) rotateX(${rotateX}deg) translateZ(6px)`;
         setGlowPosition({
           x: `${((event.clientX - rect.left) / rect.width) * 100}%`,
@@ -80,10 +95,48 @@ function ProjectCard({ project, delay }: ProjectCardProps) {
           </span>
         ))}
       </div>
+
+      {project.commits && project.commits.length > 0 && (
+        <div className="proj-git" aria-hidden={!expanded}>
+          <div className="proj-git-inner">
+            <div className="git-header">
+              <span className="git-prompt">$ git log --oneline -4</span>
+            </div>
+            {project.commits.map((commit) => (
+              <div key={commit.hash} className="git-line">
+                <span className="git-hash">{commit.hash}</span>
+                <span className="git-tag">{commit.tag ? `(${commit.tag})` : ''}</span>
+                <span className="git-msg">{commit.message}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="proj-actions">
-        <a href={project.href} className="proj-cta btn btn-primary">
+        <a
+          href={project.href}
+          className="proj-cta btn btn-primary"
+          data-cursor-label="run ↵"
+          onClick={(e) => e.stopPropagation()}
+        >
           {projectsSectionText.ctaTry}
         </a>
+        {project.commits && project.commits.length > 0 && (
+          <button
+            type="button"
+            className="proj-toggle"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggle();
+            }}
+            aria-expanded={expanded}
+            data-cursor-label={expanded ? 'collapse' : 'git log'}
+          >
+            <span className="proj-toggle-icon" aria-hidden="true" />
+            {expanded ? 'collapse' : 'git log'}
+          </button>
+        )}
       </div>
     </article>
   );

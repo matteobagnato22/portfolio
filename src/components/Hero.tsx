@@ -1,6 +1,7 @@
 import { heroText, typewriterPhrases } from '../data/texts';
 import { useHeroParticles } from '../hooks/useHeroParticles';
 import { useTypewriter } from '../hooks/useTypewriter';
+import { HeroTerminal } from './HeroTerminal';
 
 export function Hero() {
   const canvasRef = useHeroParticles();
@@ -10,9 +11,10 @@ export function Hero() {
     <section id="hero" className="hero">
       <canvas ref={canvasRef} className="hero-canvas" />
       <div className="hero-noise" />
+      <div className="hero-grid" aria-hidden="true" />
       <div className="hero-content">
         <div className="hero-chip">
-          <span>✦</span>
+          <span className="hero-chip-led" aria-hidden="true" />
           {heroText.roleChip}
         </div>
         <h1 className="hero-name">
@@ -29,18 +31,20 @@ export function Hero() {
           </span>
         </h1>
         <div className="hero-typewriter">
+          <span className="tw-prefix" aria-hidden="true">$&nbsp;</span>
           <span>{typedText}</span>
           <span className="tw-cursor" />
         </div>
         <div className="hero-cta">
-          <a href="#projects" className="btn btn-primary">
+          <a href="#projects" className="btn btn-primary" data-cursor-label="run ↵">
             {heroText.ctaProjects}
           </a>
-          <a href="#contact" className="btn btn-outline">
+          <a href="#contact" className="btn btn-outline" data-cursor-label="echo ↗">
             {heroText.ctaContact}
           </a>
         </div>
       </div>
+      <HeroTerminal />
       <div className="hero-scroll">
         <span>{heroText.scrollLabel}</span>
         <div className="scroll-bar" />
