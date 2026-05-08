@@ -32,28 +32,32 @@ function parseSnippet(html: string): Array<{ text: string; color: string }> {
   return tokens;
 }
 
+type TickerCanvas = HTMLCanvasElement & {
+  __tickerWorker?: Worker;
+  __tickerTransferred?: boolean;
+  __tickerFallbackRendered?: boolean;
+};
+
 export function CanvasTicker() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const workerRef = useRef<Worker | null>(null);
-  const initializedRef = useRef(false);
   const reduced = useReducedMotion();
 
   useEffect(() => {
-    const canvas = canvasRef.current;
+    const canvas = canvasRef.current as TickerCanvas | null;
     const container = containerRef.current;
     if (!canvas || !container) return;
 
-    if (reduced || typeof (canvas as HTMLCanvasElement).transferControlToOffscreen !== 'function') {
-      if (!initializedRef.current) {
-        initializedRef.current = true;
+    if (reduced || typeof canvas.transferControlToOffscreen !== 'function') {
+      if (!canvas.__tickerFallbackRendered) {
+        canvas.__tickerFallbackRendered = true;
         renderFallback(canvas, container);
       }
       return;
     }
 
-    if (!initializedRef.current) {
-      initializedRef.current = true;
+    if (!canvas.__tickerTransferred) {
+      canvas.__tickerTransferred = true;
       const rect = container.getBoundingClientRect();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const offscreen = canvas.transferControlToOffscreen();
@@ -61,7 +65,7 @@ export function CanvasTicker() {
       const worker = new Worker(new URL('../workers/ticker.worker.ts', import.meta.url), {
         type: 'module',
       });
-      workerRef.current = worker;
+      canvas.__tickerWorker = worker;
 
       const snippets = tickerItems.map(parseSnippet);
 
@@ -80,7 +84,7 @@ export function CanvasTicker() {
       );
     }
 
-    const worker = workerRef.current;
+    const worker = canvas.__tickerWorker;
     if (!worker) return;
 
     let resizeRaf = 0;
