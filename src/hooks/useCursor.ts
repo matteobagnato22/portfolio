@@ -10,7 +10,10 @@ export function useCursor() {
     const dot = document.getElementById('cdot');
     const ring = document.getElementById('cring');
     const label = document.getElementById('clabel');
-    if (!cursor || !dot || !ring || !label) {
+    const chairH = document.getElementById('chair-h');
+    const chairV = document.getElementById('chair-v');
+    const coords = document.getElementById('ccoords');
+    if (!cursor || !dot || !ring || !label || !chairH || !chairV || !coords) {
       return;
     }
 
@@ -23,8 +26,8 @@ export function useCursor() {
     const lerp = (start: number, end: number, alpha: number) => start + (end - start) * alpha;
 
     const animate = () => {
-      ringX = lerp(ringX, mouseX, 0.1);
-      ringY = lerp(ringY, mouseY, 0.1);
+      ringX = lerp(ringX, mouseX, 0.16);
+      ringY = lerp(ringY, mouseY, 0.16);
 
       ring.style.left = `${ringX}px`;
       ring.style.top = `${ringY}px`;
@@ -38,6 +41,11 @@ export function useCursor() {
       mouseY = event.clientY;
       dot.style.left = `${mouseX}px`;
       dot.style.top = `${mouseY}px`;
+      chairH.style.top = `${mouseY}px`;
+      chairV.style.left = `${mouseX}px`;
+      coords.style.left = `${mouseX}px`;
+      coords.style.top = `${mouseY}px`;
+      coords.textContent = `${mouseX.toString().padStart(4, '0')}, ${mouseY.toString().padStart(4, '0')}`;
     };
 
     const onHoverStart = (event: Event) => {
@@ -51,13 +59,23 @@ export function useCursor() {
       label.textContent = '';
     };
 
+    const onCodeEnter = () => cursor.classList.add('cursor-code');
+    const onCodeLeave = () => cursor.classList.remove('cursor-code');
+
     const interactiveTargets = Array.from(
       document.querySelectorAll<HTMLElement>('a, button, [data-tilt]'),
     );
 
+    const codeTargets = Array.from(document.querySelectorAll<HTMLElement>('[data-cursor-code]'));
+
     interactiveTargets.forEach((target) => {
       target.addEventListener('mouseenter', onHoverStart);
       target.addEventListener('mouseleave', onHoverEnd);
+    });
+
+    codeTargets.forEach((target) => {
+      target.addEventListener('mouseenter', onCodeEnter);
+      target.addEventListener('mouseleave', onCodeLeave);
     });
 
     document.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -69,6 +87,10 @@ export function useCursor() {
       interactiveTargets.forEach((target) => {
         target.removeEventListener('mouseenter', onHoverStart);
         target.removeEventListener('mouseleave', onHoverEnd);
+      });
+      codeTargets.forEach((target) => {
+        target.removeEventListener('mouseenter', onCodeEnter);
+        target.removeEventListener('mouseleave', onCodeLeave);
       });
     };
   }, []);

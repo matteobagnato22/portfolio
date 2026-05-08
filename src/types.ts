@@ -15,6 +15,12 @@ export type SkillBar = {
   tone: 'blue' | 'orange' | 'green';
 };
 
+export type GitCommit = {
+  hash: string;
+  tag?: string;
+  message: string;
+};
+
 export type Project = {
   id: string;
   title: string;
@@ -22,6 +28,7 @@ export type Project = {
   description: string;
   tech: string[];
   href: string;
+  commits?: GitCommit[];
 };
 
 export type Experience = {

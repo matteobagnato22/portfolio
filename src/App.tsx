@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { FinanceFlowProduct } from './pages/FinanceFlowProduct';
 import { AboutSection } from './components/AboutSection';
-import { CodeTicker } from './components/CodeTicker';
+import { CanvasTicker } from './components/CanvasTicker';
 import { ContactSection } from './components/ContactSection';
 import { Cursor } from './components/Cursor';
 import { ExperienceSection } from './components/ExperienceSection';
@@ -43,7 +43,7 @@ export default function App() {
       <Navbar items={navItems} />
       <main>
         <Hero />
-        <CodeTicker />
+        <CanvasTicker />
         <AboutSection />
         <SkillsSection />
         <ProjectsSection />
