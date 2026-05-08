@@ -2560,12 +2560,6 @@ footer p {
     color: var(--accent);
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-    animation-duration: 0.4s;
-    animation-timing-function: cubic-bezier(.23, 1, .32, 1);
-}
-
 .proj-toggle {
     display: inline-flex;
     align-items: center;

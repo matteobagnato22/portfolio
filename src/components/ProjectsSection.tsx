@@ -37,18 +37,7 @@ function ProjectCard({ project, delay }: ProjectCardProps) {
   const [glowPosition, setGlowPosition] = useState({ x: '50%', y: '50%', opacity: 0 });
   const [expanded, setExpanded] = useState(false);
 
-  const toggle = () => {
-    const transition = (
-      document as Document & {
-        startViewTransition?: (cb: () => void) => { finished: Promise<void> };
-      }
-    ).startViewTransition;
-    if (typeof transition === 'function') {
-      transition.call(document, () => setExpanded((v) => !v));
-      return;
-    }
-    setExpanded((v) => !v);
-  };
+  const toggle = () => setExpanded((v) => !v);
 
   return (
     <article
