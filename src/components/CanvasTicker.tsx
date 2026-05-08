@@ -36,6 +36,7 @@ export function CanvasTicker() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const workerRef = useRef<Worker | null>(null);
+  const initializedRef = useRef(false);
   const reduced = useReducedMotion();
 
   useEffect(() => {
@@ -44,34 +45,43 @@ export function CanvasTicker() {
     if (!canvas || !container) return;
 
     if (reduced || typeof (canvas as HTMLCanvasElement).transferControlToOffscreen !== 'function') {
-      renderFallback(canvas, container);
+      if (!initializedRef.current) {
+        initializedRef.current = true;
+        renderFallback(canvas, container);
+      }
       return;
     }
 
-    const rect = container.getBoundingClientRect();
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const offscreen = canvas.transferControlToOffscreen();
+    if (!initializedRef.current) {
+      initializedRef.current = true;
+      const rect = container.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const offscreen = canvas.transferControlToOffscreen();
 
-    const worker = new Worker(new URL('../workers/ticker.worker.ts', import.meta.url), {
-      type: 'module',
-    });
-    workerRef.current = worker;
+      const worker = new Worker(new URL('../workers/ticker.worker.ts', import.meta.url), {
+        type: 'module',
+      });
+      workerRef.current = worker;
 
-    const snippets = tickerItems.map(parseSnippet);
+      const snippets = tickerItems.map(parseSnippet);
 
-    worker.postMessage(
-      {
-        type: 'init',
-        canvas: offscreen,
-        dpr,
-        width: rect.width,
-        height: rect.height,
-        snippets,
-        font: '12px "JetBrains Mono", ui-monospace, monospace',
-        baseColor: COLOR_MAP.base,
-      },
-      [offscreen],
-    );
+      worker.postMessage(
+        {
+          type: 'init',
+          canvas: offscreen,
+          dpr,
+          width: rect.width,
+          height: rect.height,
+          snippets,
+          font: '12px "JetBrains Mono", ui-monospace, monospace',
+          baseColor: COLOR_MAP.base,
+        },
+        [offscreen],
+      );
+    }
+
+    const worker = workerRef.current;
+    if (!worker) return;
 
     let resizeRaf = 0;
     const onResize = () => {
@@ -118,8 +128,6 @@ export function CanvasTicker() {
       cancelAnimationFrame(resizeRaf);
       cancelAnimationFrame(scrollRaf);
       visibilityObserver.disconnect();
-      worker.terminate();
-      workerRef.current = null;
     };
   }, [reduced]);
 
