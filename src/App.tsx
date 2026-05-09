@@ -4,15 +4,14 @@ import { AboutSection } from './components/AboutSection';
 import { CanvasTicker } from './components/CanvasTicker';
 import { ContactSection } from './components/ContactSection';
 import { Cursor } from './components/Cursor';
+import { ParticlesBackground } from './components/ParticlesBackground';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
-import { navItems } from './data/texts';
 import { useCursor } from './hooks/useCursor';
-import { useReveal } from './hooks/useReveal';
 import { useSkillBarAnimation } from './hooks/useSkillBarAnimation';
 
 export default function App() {
@@ -21,7 +20,6 @@ export default function App() {
   }
 
   useCursor();
-  useReveal();
   useSkillBarAnimation();
 
   useEffect(() => {
@@ -39,8 +37,9 @@ export default function App() {
 
   return (
     <>
+      <ParticlesBackground />
       <Cursor />
-      <Navbar items={navItems} />
+      <Navbar />
       <main>
         <Hero />
         <CanvasTicker />

@@ -1,14 +1,11 @@
 import { useMemo } from 'react';
-import { siteText } from '../data/texts';
-import type { NavItem } from '../types';
+import { useLang, useT } from '../i18n';
 import { useNavSpy } from '../hooks/useNavSpy';
 
-type NavbarProps = {
-  items: NavItem[];
-};
-
-export function Navbar({ items }: NavbarProps) {
-  const hrefs = useMemo(() => items.map((item) => item.href), [items]);
+export function Navbar() {
+  const { siteText, navItems } = useT();
+  const { lang, setLang } = useLang();
+  const hrefs = useMemo(() => navItems.map((item) => item.href), [navItems]);
   useNavSpy(hrefs);
 
   return (
@@ -18,13 +15,24 @@ export function Navbar({ items }: NavbarProps) {
         {siteText.navLogo}
       </a>
       <ul className="nav-links">
-        {items.map((item) => (
+        {navItems.map((item) => (
           <li key={item.href}>
             <a href={item.href}>{item.label}</a>
           </li>
         ))}
         <li className="nav-spy" aria-hidden="true" />
       </ul>
+      <button
+        type="button"
+        className="lang-toggle"
+        onClick={() => setLang(lang === 'en' ? 'it' : 'en')}
+        aria-label={lang === 'en' ? 'Switch to Italian' : 'Switch to English'}
+        data-cursor-label={lang === 'en' ? 'IT' : 'EN'}
+      >
+        <span className={`lang-opt ${lang === 'en' ? 'active' : ''}`}>EN</span>
+        <span className="lang-sep">/</span>
+        <span className={`lang-opt ${lang === 'it' ? 'active' : ''}`}>IT</span>
+      </button>
     </nav>
   );
 }

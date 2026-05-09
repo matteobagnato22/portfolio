@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { projects, projectsSectionText } from '../data/texts';
+import { useT } from '../i18n';
 import type { Project } from '../types';
+import { useRevealOnView } from '../hooks/useRevealOnView';
 import { SectionHeader } from './SectionHeader';
 
 function getProjectTagClass(kind: Project['kind']) {
@@ -14,6 +15,7 @@ function getProjectTagClass(kind: Project['kind']) {
 }
 
 export function ProjectsSection() {
+  const { projects, projectsSectionText } = useT();
   return (
     <section id="projects" className="section section-surface">
       <div className="container">
@@ -34,17 +36,19 @@ type ProjectCardProps = {
 };
 
 function ProjectCard({ project, delay }: ProjectCardProps) {
+  const { projectsSectionText } = useT();
   const [glowPosition, setGlowPosition] = useState({ x: '50%', y: '50%', opacity: 0 });
   const [expanded, setExpanded] = useState(false);
+  const { ref, revealed } = useRevealOnView<HTMLElement>();
 
   const toggle = () => setExpanded((v) => !v);
 
   return (
     <article
-      data-reveal
+      ref={ref}
       data-tilt
       data-cursor-code
-      className={`proj-card reveal reveal-delay-${delay} ${expanded ? 'expanded' : ''}`}
+      className={`proj-card reveal reveal-delay-${delay} ${revealed ? 'visible' : ''} ${expanded ? 'expanded' : ''}`}
       onPointerMove={(event) => {
         const rect = event.currentTarget.getBoundingClientRect();
         const rotateX = -(((event.clientY - rect.top) / rect.height - 0.5) * 7);

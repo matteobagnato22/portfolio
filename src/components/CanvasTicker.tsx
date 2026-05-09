@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { tickerItems } from '../data/texts';
+import { tickerItems } from '../i18n';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 const COLOR_MAP: Record<string, string> = {
@@ -49,16 +49,26 @@ export function CanvasTicker() {
     if (!canvas || !container) return;
 
     if (reduced || typeof canvas.transferControlToOffscreen !== 'function') {
-      if (!canvas.__tickerFallbackRendered) {
-        canvas.__tickerFallbackRendered = true;
-        renderFallback(canvas, container);
+      renderFallback(canvas, container);
+      let raf = 0;
+      const redraw = () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => renderFallback(canvas, container));
+      };
+      const ro = new ResizeObserver(redraw);
+      ro.observe(container);
+      if (typeof document.fonts?.ready?.then === 'function') {
+        document.fonts.ready.then(redraw);
       }
-      return;
+      return () => {
+        ro.disconnect();
+        cancelAnimationFrame(raf);
+      };
     }
 
     if (!canvas.__tickerTransferred) {
       canvas.__tickerTransferred = true;
-      const rect = container.getBoundingClientRect();
+      const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const offscreen = canvas.transferControlToOffscreen();
 
@@ -91,7 +101,7 @@ export function CanvasTicker() {
     const onResize = () => {
       cancelAnimationFrame(resizeRaf);
       resizeRaf = requestAnimationFrame(() => {
-        const r = container.getBoundingClientRect();
+        const r = canvas.getBoundingClientRect();
         worker.postMessage({
           type: 'resize',
           width: r.width,
@@ -100,6 +110,13 @@ export function CanvasTicker() {
         });
       });
     };
+
+    const ro = new ResizeObserver(onResize);
+    ro.observe(container);
+
+    if (typeof document.fonts?.ready?.then === 'function') {
+      document.fonts.ready.then(() => onResize());
+    }
 
     let lastScrollY = window.scrollY;
     let scrollRaf = 0;
@@ -132,6 +149,7 @@ export function CanvasTicker() {
       cancelAnimationFrame(resizeRaf);
       cancelAnimationFrame(scrollRaf);
       visibilityObserver.disconnect();
+      ro.disconnect();
     };
   }, [reduced]);
 
@@ -144,15 +162,14 @@ export function CanvasTicker() {
   );
 }
 
-function renderFallback(canvas: HTMLCanvasElement, container: HTMLElement) {
+function renderFallback(canvas: HTMLCanvasElement, _container: HTMLElement) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const rect = container.getBoundingClientRect();
+  const rect = canvas.getBoundingClientRect();
   const dpr = Math.min(2, window.devicePixelRatio || 1);
-  canvas.width = rect.width * dpr;
-  canvas.height = rect.height * dpr;
-  canvas.style.width = `${rect.width}px`;
-  canvas.style.height = `${rect.height}px`;
+  canvas.width = Math.floor(rect.width * dpr);
+  canvas.height = Math.floor(rect.height * dpr);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.scale(dpr, dpr);
   ctx.font = '12px "JetBrains Mono", ui-monospace, monospace';
   ctx.fillStyle = COLOR_MAP.base;

@@ -1,12 +1,14 @@
-import { contactLinks, contactSectionText } from '../data/texts';
+import { useT } from '../i18n';
 import { SectionHeader } from './SectionHeader';
+import { Reveal } from './Reveal';
 
 export function ContactSection() {
+  const { contactLinks, contactSectionText } = useT();
   return (
     <section id="contact" className="section section-surface contact-section">
       <div className="contact-bg" />
       <div className="container">
-        <div data-reveal className="contact-inner reveal">
+        <Reveal className="contact-inner reveal">
           <SectionHeader
             centered
             label={contactSectionText.label}
@@ -27,7 +29,7 @@ export function ContactSection() {
               </a>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

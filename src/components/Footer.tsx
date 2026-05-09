@@ -1,6 +1,7 @@
-import { siteText } from '../data/texts';
+import { useT } from '../i18n';
 
 export function Footer() {
+  const { siteText } = useT();
   return (
     <footer className="site-footer">
       <p>{siteText.footerCopyright}</p>

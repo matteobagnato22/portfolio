@@ -1,24 +1,25 @@
 import { useEffect, useState } from 'react';
-import {
-  architectureItems,
-  devopsTools,
-  marqueePrimary,
-  marqueeSecondary,
-  skillBars,
-  skillsSectionText,
-  testingTools,
-} from '../data/texts';
+import { useT } from '../i18n';
 import type { SkillBar } from '../types';
-import { useSkillJitter } from '../hooks/useSkillJitter';
 import { SectionHeader } from './SectionHeader';
+import { Reveal } from './Reveal';
 
 export function SkillsSection() {
+  const {
+    architectureItems,
+    devopsTools,
+    marqueePrimary,
+    marqueeSecondary,
+    skillBars,
+    skillsSectionText,
+    testingTools,
+  } = useT();
   return (
     <section id="skills" className="section section-bg">
       <div className="container">
         <SectionHeader label={skillsSectionText.label} title={skillsSectionText.title} />
         <div className="bento">
-          <article data-reveal data-cursor-code className="bento-card b1 reveal reveal-delay-1">
+          <Reveal as="article" data-cursor-code className="bento-card b1 reveal reveal-delay-1">
             <div className="skill-meta">
               <span className="skill-meta-left">
                 <span className="skill-meta-led" />
@@ -31,13 +32,13 @@ export function SkillsSection() {
                 <SkillBarRow key={skill.label} skill={skill} />
               ))}
             </div>
-          </article>
+          </Reveal>
 
-          <article data-reveal className="bento-card b2 reveal reveal-delay-2 quote-card">
+          <Reveal as="article" className="bento-card b2 reveal reveal-delay-2 quote-card">
             <p className="quote-text" dangerouslySetInnerHTML={{ __html: skillsSectionText.quote }} />
-          </article>
+          </Reveal>
 
-          <article data-reveal className="bento-card b3 reveal">
+          <Reveal as="article" className="bento-card b3 reveal">
             <p className="bento-title">{skillsSectionText.architectureTitle}</p>
             <div className="arch-items">
               {architectureItems.map((item) => (
@@ -47,9 +48,9 @@ export function SkillsSection() {
                 </div>
               ))}
             </div>
-          </article>
+          </Reveal>
 
-          <article data-reveal className="bento-card b4 reveal reveal-delay-1">
+          <Reveal as="article" className="bento-card b4 reveal reveal-delay-1">
             <p className="bento-title">{skillsSectionText.devopsTitle}</p>
             <div className="tech-cloud">
               {devopsTools.map((item) => (
@@ -58,9 +59,9 @@ export function SkillsSection() {
                 </span>
               ))}
             </div>
-          </article>
+          </Reveal>
 
-          <article data-reveal className="bento-card b5 reveal reveal-delay-2">
+          <Reveal as="article" className="bento-card b5 reveal reveal-delay-2">
             <p className="bento-title">{skillsSectionText.testingTitle}</p>
             <div className="tech-cloud">
               {testingTools.map((item) => (
@@ -69,9 +70,9 @@ export function SkillsSection() {
                 </span>
               ))}
             </div>
-          </article>
+          </Reveal>
 
-          <div data-reveal className="b6 reveal">
+          <Reveal className="b6 reveal">
             <div className="marquee-wrap">
               <div className="skills-row sr1">
                 {[...marqueePrimary, ...marqueePrimary].map((item, index) => (
@@ -88,7 +89,7 @@ export function SkillsSection() {
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -97,7 +98,6 @@ export function SkillsSection() {
 
 function SkillBarRow({ skill }: { skill: SkillBar }) {
   const [armed, setArmed] = useState(false);
-  const { live, delta } = useSkillJitter(skill.value, 1.2);
 
   useEffect(() => {
     const node = document.getElementById('skill-bars');
@@ -117,8 +117,7 @@ function SkillBarRow({ skill }: { skill: SkillBar }) {
     return () => observer.disconnect();
   }, []);
 
-  const displayValue = armed ? live : 0;
-  const sign = delta >= 0 ? '+' : '−';
+  const displayValue = armed ? skill.value : 0;
 
   return (
     <div className="sb-row">
@@ -131,13 +130,7 @@ function SkillBarRow({ skill }: { skill: SkillBar }) {
         />
       </div>
       <span className="sb-pct">
-        {Math.round(displayValue)}%
-        {armed && Math.abs(delta) > 0.3 && (
-          <span className="sb-pct-jitter">
-            {sign}
-            {Math.abs(delta).toFixed(1)}
-          </span>
-        )}
+        <span className="sb-pct-num">{skill.value}%</span>
       </span>
     </div>
   );

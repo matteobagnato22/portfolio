@@ -1,15 +1,13 @@
-import { heroText, typewriterPhrases } from '../data/texts';
-import { useHeroParticles } from '../hooks/useHeroParticles';
+import { useT } from '../i18n';
 import { useTypewriter } from '../hooks/useTypewriter';
 import { HeroTerminal } from './HeroTerminal';
 
 export function Hero() {
-  const canvasRef = useHeroParticles();
+  const { heroText, typewriterPhrases } = useT();
   const typedText = useTypewriter({ phrases: typewriterPhrases });
 
   return (
     <section id="hero" className="hero">
-      <canvas ref={canvasRef} className="hero-canvas" />
       <div className="hero-noise" />
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-content">

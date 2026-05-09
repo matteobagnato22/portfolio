@@ -1,13 +1,15 @@
-import { experiences, experienceSectionText } from '../data/texts';
+import { useT } from '../i18n';
 import { SectionHeader } from './SectionHeader';
+import { Reveal } from './Reveal';
 
 export function ExperienceSection() {
+  const { experiences, experienceSectionText } = useT();
   return (
     <section id="experience" className="section section-bg">
       <div className="container">
         <SectionHeader label={experienceSectionText.label} title={experienceSectionText.title} />
         <div className="exp-grid">
-          <div data-reveal className="exp-years reveal-left">
+          <Reveal className="exp-years reveal-left">
             <p className="timeline-label">{experienceSectionText.timelineLabel}</p>
             {experiences.map((experience) => (
               <div
@@ -17,12 +19,12 @@ export function ExperienceSection() {
                 {experience.period}
               </div>
             ))}
-          </div>
+          </Reveal>
           <div className="exp-list">
             {experiences.map((experience, index) => (
-              <article
+              <Reveal
+                as="article"
                 key={experience.period}
-                data-reveal
                 className={`exp-item reveal ${index > 0 ? `reveal-delay-${index}` : ''}`}
               >
                 <div className="exp-meta">
@@ -41,7 +43,7 @@ export function ExperienceSection() {
                     </span>
                   ))}
                 </div>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>

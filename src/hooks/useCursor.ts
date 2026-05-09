@@ -17,11 +17,15 @@ export function useCursor() {
       return;
     }
 
+    const HOVER_SELECTOR = 'a, button, [data-tilt]';
+    const CODE_SELECTOR = '[data-cursor-code]';
+
     let mouseX = 0;
     let mouseY = 0;
     let ringX = 0;
     let ringY = 0;
     let frameId = 0;
+    let initialized = false;
 
     const lerp = (start: number, end: number, alpha: number) => start + (end - start) * alpha;
 
@@ -39,6 +43,11 @@ export function useCursor() {
     const onPointerMove = (event: PointerEvent) => {
       mouseX = event.clientX;
       mouseY = event.clientY;
+      if (!initialized) {
+        ringX = mouseX;
+        ringY = mouseY;
+        initialized = true;
+      }
       dot.style.left = `${mouseX}px`;
       dot.style.top = `${mouseY}px`;
       chairH.style.top = `${mouseY}px`;
@@ -48,50 +57,59 @@ export function useCursor() {
       coords.textContent = `${mouseX.toString().padStart(4, '0')}, ${mouseY.toString().padStart(4, '0')}`;
     };
 
-    const onHoverStart = (event: Event) => {
-      const target = event.currentTarget as HTMLElement;
-      cursor.classList.add('cursor-hover');
-      label.textContent = target.dataset.cursorLabel ?? target.textContent?.trim().slice(0, 14) ?? '';
+    const findHoverTarget = (target: EventTarget | null): HTMLElement | null => {
+      if (!(target instanceof Element)) return null;
+      return target.closest<HTMLElement>(HOVER_SELECTOR);
     };
 
-    const onHoverEnd = () => {
-      cursor.classList.remove('cursor-hover');
+    const findCodeTarget = (target: EventTarget | null): HTMLElement | null => {
+      if (!(target instanceof Element)) return null;
+      return target.closest<HTMLElement>(CODE_SELECTOR);
+    };
+
+    const onPointerOver = (event: PointerEvent) => {
+      const hover = findHoverTarget(event.target);
+      if (hover) {
+        cursor.classList.add('cursor-hover');
+        label.textContent = hover.dataset.cursorLabel ?? hover.textContent?.trim().slice(0, 14) ?? '';
+      }
+      if (findCodeTarget(event.target)) {
+        cursor.classList.add('cursor-code');
+      }
+    };
+
+    const onPointerOut = (event: PointerEvent) => {
+      const related = event.relatedTarget;
+      const fromHover = findHoverTarget(event.target);
+      const toHover = findHoverTarget(related);
+      if (fromHover && fromHover !== toHover) {
+        cursor.classList.remove('cursor-hover');
+        label.textContent = '';
+      }
+      const fromCode = findCodeTarget(event.target);
+      const toCode = findCodeTarget(related);
+      if (fromCode && fromCode !== toCode) {
+        cursor.classList.remove('cursor-code');
+      }
+    };
+
+    const onWindowBlur = () => {
+      cursor.classList.remove('cursor-hover', 'cursor-code');
       label.textContent = '';
     };
 
-    const onCodeEnter = () => cursor.classList.add('cursor-code');
-    const onCodeLeave = () => cursor.classList.remove('cursor-code');
-
-    const interactiveTargets = Array.from(
-      document.querySelectorAll<HTMLElement>('a, button, [data-tilt]'),
-    );
-
-    const codeTargets = Array.from(document.querySelectorAll<HTMLElement>('[data-cursor-code]'));
-
-    interactiveTargets.forEach((target) => {
-      target.addEventListener('mouseenter', onHoverStart);
-      target.addEventListener('mouseleave', onHoverEnd);
-    });
-
-    codeTargets.forEach((target) => {
-      target.addEventListener('mouseenter', onCodeEnter);
-      target.addEventListener('mouseleave', onCodeLeave);
-    });
-
-    document.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('pointerover', onPointerOver, { passive: true });
+    document.addEventListener('pointerout', onPointerOut, { passive: true });
+    window.addEventListener('blur', onWindowBlur);
     animate();
 
     return () => {
       window.cancelAnimationFrame(frameId);
-      document.removeEventListener('pointermove', onPointerMove);
-      interactiveTargets.forEach((target) => {
-        target.removeEventListener('mouseenter', onHoverStart);
-        target.removeEventListener('mouseleave', onHoverEnd);
-      });
-      codeTargets.forEach((target) => {
-        target.removeEventListener('mouseenter', onCodeEnter);
-        target.removeEventListener('mouseleave', onCodeLeave);
-      });
+      window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('pointerover', onPointerOver);
+      document.removeEventListener('pointerout', onPointerOut);
+      window.removeEventListener('blur', onWindowBlur);
     };
   }, []);
 }
