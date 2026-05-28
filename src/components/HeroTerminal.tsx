@@ -12,7 +12,7 @@ const SCRIPT: Array<
   | { type: 'spacer'; pause?: number }
 > = [
   { type: 'cmd', text: 'whoami', pause: 320 },
-  { type: 'out', text: 'matteo@dev → fullstack, Roma · IT', tone: 'dim', pause: 220 },
+  { type: 'out', text: 'matteo@dev > fullstack', tone: 'dim', pause: 220 },
   { type: 'spacer', pause: 120 },
   { type: 'cmd', text: 'cat ~/.stack', pause: 360 },
   { type: 'out', text: 'java 17 · spring-boot · postgres', tone: 'accent', pause: 90 },
@@ -23,9 +23,7 @@ const SCRIPT: Array<
   { type: 'out', text: '● matteo.service - available', tone: 'ok', pause: 60 },
   { type: 'out', text: '   Active: running (since 2023)', tone: 'dim', pause: 60 },
   { type: 'out', text: '   Loaded: ~/keep-it-simple.md', tone: 'dim', pause: 240 },
-  { type: 'spacer', pause: 200 },
-  { type: 'cmd', text: 'echo "scrivimi ↗"', pause: 240 },
-  { type: 'out', text: 'scrivimi ↗', tone: 'warn', pause: 1400 },
+  { type: 'spacer', pause: 2500 },
 ];
 
 const PROMPT_PREFIX = 'matteo@portfolio:~$ ';
