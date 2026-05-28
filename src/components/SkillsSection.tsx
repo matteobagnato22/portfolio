@@ -25,7 +25,7 @@ export function SkillsSection() {
                 <span className="skill-meta-led" />
                 ~/proficiency.log
               </span>
-              <UptimeMeta />
+
             </div>
             <div className="skill-bars" id="skill-bars">
               {skillBars.map((skill) => (
@@ -134,20 +134,4 @@ function SkillBarRow({ skill }: { skill: SkillBar }) {
       </span>
     </div>
   );
-}
-
-function UptimeMeta() {
-  const [tick, setTick] = useState(0);
-  useEffect(() => {
-    const id = window.setInterval(() => setTick((t) => t + 1), 1000);
-    return () => window.clearInterval(id);
-  }, []);
-  void tick;
-  const now = new Date();
-  const time = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
-  return <span className="skill-meta-right">uptime · {time}</span>;
-}
-
-function pad(value: number) {
-  return value.toString().padStart(2, '0');
 }

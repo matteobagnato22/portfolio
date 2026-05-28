@@ -44,11 +44,6 @@ type Dict = {
     timelineLabel: string;
     activeBadge: string;
   };
-  contactSectionText: {
-    label: string;
-    title: string;
-    subtitle: string;
-  };
   navItems: NavItem[];
   typewriterPhrases: string[];
   tickerItems: string[];
@@ -116,7 +111,7 @@ const sharedMarqueePrimary = ['Java 17', 'Spring Boot', 'React', 'TypeScript', '
 const sharedMarqueeSecondary = [
   'Spring Security',
   'Camunda',
-  'SQL Avanzato',
+  'SQL',
   'Kafka',
   'Node.js',
   'Vite',
@@ -142,10 +137,13 @@ const it: Dict = {
     label: 'Chi sono',
     title: 'Sviluppo software.\nSenza complicarlo.',
     paragraphs: [
-      'Sono uno sviluppatore software, principalmente backend con <strong>Java & Spring Boot</strong>, ma lavoro anche lato frontend con <strong>React + TypeScript</strong> quando serve.',
-      'Nel lavoro quotidiano sto su applicazioni enterprise, spesso già esistenti. Questo significa leggere codice scritto da altri, capirlo velocemente e sistemarlo: performance, bug, integrazioni, quello che serve per farlo funzionare meglio.',
-      "Mi interessa capire cosa c'è <i> under the hood</i>: dalle query SQL ai flussi applicativi. Negli ultimi anni ho lavorato su integrazioni con la PA, ottimizzazioni e delivery, dove se qualcosa si rompe lo vedi subito.",
-      'Fuori dal lavoro sviluppo progetti personali per sperimentare nuove soluzioni e strumenti.',
+      'Mi piace entrare nei dettagli tecnici delle cose: capire i flussi, individuare colli di bottiglia, analizzare comportamenti e trovare soluzioni concrete.',
+
+      'Tendo ad avere un approccio molto pratico. Preferisco sistemi chiari, leggibili e che reggano bene nel tempo rispetto a soluzioni inutilmente complesse.',
+
+      'Fuori dal lavoro finisco spesso a costruire, automatizzare o ottimizzare qualcosa: software, setup, workflow o progetti personali. Più che usare strumenti, mi interessa capire come funzionano.',
+
+      'Gran parte di quello che imparo nasce dalla curiosità tecnica e dal voler mettere mano direttamente ai problemi.',
     ],
   },
   skillBars: [
@@ -175,11 +173,6 @@ const it: Dict = {
     title: 'Sistemi su cui ho lavorato',
     timelineLabel: 'TIMELINE',
     activeBadge: '● in corso',
-  },
-  contactSectionText: {
-    label: 'Contatti',
-    title: 'Hai un progetto?\nParliamone.',
-    subtitle: 'Niente form noiosi. Scrivimi direttamente, di solito rispondo entro 24h.',
   },
   navItems: [
     { href: '#about', label: 'About' },
@@ -394,10 +387,13 @@ const en: Dict = {
     label: 'About',
     title: 'Building software.\nWithout overengineering it.',
     paragraphs: [
-      'I’m a software developer, primarily focused on backend engineering with <strong>Java & Spring Boot</strong>, while also working on frontend applications with <strong>React + TypeScript</strong> when needed.',
-      'Most of my daily work revolves around enterprise applications, often existing and already in production. That means reading other people’s code, understanding it quickly, and improving it: performance, bugs, integrations — whatever is needed to make the system more reliable.',
-      'I like understanding what happens <i>under the hood</i>: from SQL queries to application workflows. Over the years I’ve worked on integrations with public administration systems, optimization tasks, and delivery processes, where if something breaks, you notice immediately.',
-      'Outside of work, I build personal projects to experiment with new ideas, tools, and architectures.',
+      'I enjoy getting into the technical details of things: understanding flows, identifying bottlenecks, analyzing behavior and finding practical solutions.',
+
+      'I naturally lean toward a pragmatic approach. I prefer systems that are clear, maintainable and reliable over solutions that are unnecessarily complex.',
+
+      'Outside of work, I often end up building, automating or optimizing something: software, setups, workflows or personal projects. More than simply using tools, I like understanding how they work.',
+
+      'A large part of what I learn comes from technical curiosity and the habit of getting hands-on with problems directly.',
     ],
   },
   skillBars: [
@@ -427,11 +423,6 @@ const en: Dict = {
     title: 'Real-world Systems',
     timelineLabel: 'TIMELINE',
     activeBadge: '● ongoing',
-  },
-  contactSectionText: {
-    label: 'Contact',
-    title: 'Have a project?\nLet’s talk.',
-    subtitle: 'No bloated contact forms. Just send me a message — I usually reply within 24 hours.',
   },
   navItems: [
     { href: '#about', label: 'About' },

@@ -1,20 +1,13 @@
 import { useT } from '../i18n';
-import { SectionHeader } from './SectionHeader';
 import { Reveal } from './Reveal';
 
 export function ContactSection() {
-  const { contactLinks, contactSectionText } = useT();
+  const { contactLinks } = useT();
   return (
     <section id="contact" className="section section-surface contact-section">
       <div className="contact-bg" />
       <div className="container">
         <Reveal className="contact-inner reveal">
-          <SectionHeader
-            centered
-            label={contactSectionText.label}
-            title={contactSectionText.title}
-          />
-          <p className="contact-subtitle">{contactSectionText.subtitle}</p>
           <div className="contact-links">
             {contactLinks.map((link) => (
               <a
