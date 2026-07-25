@@ -1,53 +1,7 @@
 import { useT } from '../i18n';
 import { SectionHeader } from './SectionHeader';
-import { Reveal } from './Reveal';
 
 export function ExperienceSection() {
-  const { experiences, experienceSectionText } = useT();
-  return (
-    <section id="experience" className="section section-bg">
-      <div className="container">
-        <SectionHeader label={experienceSectionText.label} title={experienceSectionText.title} />
-        <div className="exp-grid">
-          <Reveal className="exp-years reveal-left">
-            <p className="timeline-label">{experienceSectionText.timelineLabel}</p>
-            {experiences.map((experience) => (
-              <div
-                key={experience.period}
-                className={`exp-year-item ${experience.active ? 'active' : ''}`}
-              >
-                {experience.period}
-              </div>
-            ))}
-          </Reveal>
-          <div className="exp-list">
-            {experiences.map((experience, index) => (
-              <Reveal
-                as="article"
-                key={experience.period}
-                className={`exp-item reveal ${index > 0 ? `reveal-delay-${index}` : ''}`}
-              >
-                <div className="exp-meta">
-                  <span className="exp-period">{experience.period}</span>
-                  {experience.active ? (
-                    <span className="exp-badge">{experienceSectionText.activeBadge}</span>
-                  ) : null}
-                </div>
-                <div className="exp-role">{experience.role}</div>
-                <div className="exp-company">{experience.company}</div>
-                <div className="exp-desc">{experience.description}</div>
-                <div className="exp-tags">
-                  {experience.tech.map((item) => (
-                    <span key={item} className="tech-tag">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+  const { experiences, experienceSectionText: t } = useT();
+  return <section id="experience" className="section-shell experience-section"><SectionHeader label={t.label} title={t.title} intro={t.intro} /><div className="experience-list">{experiences.map((item) => <article key={item.period}><div className="experience-period">{item.period}<span>{item.active ? t.activeBadge : ''}</span></div><div><h3>{item.role}</h3><p className="experience-company">{item.company}</p><p>{item.description}</p><div className="tech-list">{item.tech.map((tech) => <span key={tech}>{tech}</span>)}</div></div></article>)}</div></section>;
 }

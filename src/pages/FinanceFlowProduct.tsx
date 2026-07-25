@@ -1,238 +1,26 @@
-import { Cursor } from '../components/Cursor';
-import { Reveal } from '../components/Reveal';
-import { useCursor } from '../hooks/useCursor';
 import { useLang, useT } from '../i18n';
 import homeImage from '../assets/financeflow/home.png';
-import reportImage from '../assets/financeflow/report.png';
 import transactionsImage from '../assets/financeflow/transazioni.png';
-
-function ImageSlot({
-  label,
-  aspectRatio = '16/9',
-  className = '',
-  src,
-}: {
-  label: string;
-  aspectRatio?: string;
-  className?: string;
-  src: string;
-}) {
-  return (
-    <div className={`ff-image-wrap ${className}`} style={{ aspectRatio }}>
-      <img src={src} alt={label} />
-    </div>
-  );
-}
+import reportImage from '../assets/financeflow/report.png';
 
 export function FinanceFlowProduct() {
-  useCursor();
   const { financeflow: t } = useT();
   const { lang, setLang } = useLang();
-
   return (
-    <>
-      <Cursor />
-      <div className="ff-page">
-      <div className="container">
-        <div className="ff-topbar">
-          <a className="ff-back" href="/">
-            {t.topbarBack}
-          </a>
-          <span className="ff-topbar-title">FinanceFlow</span>
-          <button
-            type="button"
-            className="lang-toggle ff-lang-toggle"
-            onClick={() => setLang(lang === 'en' ? 'it' : 'en')}
-            aria-label={lang === 'en' ? 'Switch to Italian' : 'Switch to English'}
-            data-cursor-label={lang === 'en' ? 'IT' : 'EN'}
-          >
-            <span className={`lang-opt ${lang === 'en' ? 'active' : ''}`}>EN</span>
-            <span className="lang-sep">/</span>
-            <span className={`lang-opt ${lang === 'it' ? 'active' : ''}`}>IT</span>
-          </button>
-        </div>
-      </div>
-
-      <section className="ff-hero">
-        <span className="ff-hero-bg-text" aria-hidden>
-          FF
-        </span>
-        <Reveal className="container ff-hero-inner ff-reveal">
-          <div>
-            <span className="ff-chip">
-              <span className="ff-chip-dot" />
-              {t.productLabel}
-            </span>
-
-            <p className="ff-eyebrow">{t.eyebrowProduct}</p>
-
-            <h1 className="ff-h1">
-              {t.heroLine1}
-              <br />
-              <span className="word-accent">{t.heroLine2}</span>
-            </h1>
-
-            <p className="ff-lead">{t.heroLead}</p>
-
-            <div className="ff-btn-row">
-              <a className="ff-btn ff-btn-primary" href="#panoramica">
-                {t.ctaExplore}
-              </a>
-              <a className="ff-btn ff-btn-outline" href="#tecnologia">
-                {t.ctaArchitecture}
-              </a>
-            </div>
-          </div>
-
-          <ImageSlot label={t.altDashboard} aspectRatio="4/3" src={homeImage} />
-        </Reveal>
+    <main className="case-page">
+      <header className="case-nav"><a href="/#work">← {t.back}</a><span>FinanceFlow</span><button type="button" className="lang-toggle" onClick={() => setLang(lang === 'en' ? 'it' : 'en')}>{lang === 'en' ? 'IT' : 'EN'}</button></header>
+      <section className="case-hero section-shell">
+        <p className="kicker">{t.label}</p><h1>{t.title}</h1><p className="case-lead">{t.lead}</p>
+        <div className="hero-actions"><a className="button button-primary" href="#case-contact">{t.contact}</a><a className="text-link" target="_blank" rel="noreferrer" href="https://newdemo-financeflow.matteobagnato.dev/">{t.demo}</a></div>
       </section>
-
-      <hr className="ff-divider" />
-
-      <section id="panoramica" className="ff-section">
-        <Reveal className="container ff-reveal">
-          <p className="ff-eyebrow">{t.visionEyebrow}</p>
-          <h2 className="ff-h2">
-            {t.visionTitleLine1}
-            <br />
-            {t.visionTitleLine2}
-          </h2>
-          <div className="ff-body">
-            {t.visionParas.map((para) => (
-              <p key={para}>{para}</p>
-            ))}
-          </div>
-        </Reveal>
-      </section>
-
-      <hr className="ff-divider" />
-
-      <section id="funzionalita" className="ff-section">
-        <div className="container">
-          <Reveal className="ff-section-head ff-reveal">
-            <div>
-              <p className="ff-eyebrow">{t.featuresEyebrow}</p>
-              <h2 className="ff-h2">{t.featuresTitle}</h2>
-            </div>
-            <p className="ff-body">{t.featuresLead}</p>
-          </Reveal>
-
-          <ul className="ff-features">
-            {t.platformFeatures.map((feature, index) => (
-              <Reveal
-                as="li"
-                key={feature.index}
-                className={`ff-feature-item ff-reveal ff-reveal-d${Math.min(index + 1, 3)}`}
-              >
-                <span className="ff-feature-num">{feature.index}</span>
-                <h3 className="ff-feature-title">{feature.title}</h3>
-                <p className="ff-feature-desc">{feature.description}</p>
-              </Reveal>
-            ))}
-          </ul>
-
-          <Reveal className="ff-reveal ff-media">
-            <ImageSlot label={t.altTransactions} aspectRatio="16/9" src={transactionsImage} />
-          </Reveal>
-        </div>
-      </section>
-
-      <hr className="ff-divider" />
-
-      <section id="tecnologia" className="ff-section">
-        <div className="container">
-          <Reveal className="ff-reveal ff-section-head">
-            <div>
-              <p className="ff-eyebrow">{t.techEyebrow}</p>
-              <h2 className="ff-h2">{t.techTitle}</h2>
-            </div>
-          </Reveal>
-
-          <Reveal className="ff-arch-grid ff-reveal ff-reveal-d1">
-            {t.architectureItems.map((item) => (
-              <div key={item.label} className="ff-arch-cell">
-                <p className="ff-arch-label">{item.label}</p>
-                <p className="ff-arch-value">{item.value}</p>
-                <p className="ff-arch-desc">{item.description}</p>
-              </div>
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
-      <hr className="ff-divider" />
-
-      <section className="ff-section">
-        <div className="container">
-          <Reveal className="ff-reveal ff-section-head">
-            <div>
-              <p className="ff-eyebrow">{t.audienceEyebrow}</p>
-              <h2 className="ff-h2">{t.audienceTitle}</h2>
-            </div>
-          </Reveal>
-
-          <div className="ff-audience-grid">
-            {t.audiences.map((audience, index) => (
-              <Reveal
-                as="article"
-                key={audience.title}
-                className={`ff-audience-card ff-reveal ff-reveal-d${index + 1}`}
-              >
-                <span className="ff-audience-bg-num" aria-hidden>
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="ff-audience-title">{audience.title}</h3>
-                <p className="ff-audience-desc">{audience.description}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <hr className="ff-divider" />
-
-      <section className="ff-section">
-        <Reveal className="container ff-philosophy ff-reveal">
-          <div>
-            <p className="ff-eyebrow">{t.philosophyEyebrow}</p>
-            <blockquote className="ff-blockquote">{t.philosophyQuote}</blockquote>
-            <div className="ff-body">
-              {t.philosophyParas.map((para) => (
-                <p key={para} dangerouslySetInnerHTML={{ __html: para }} />
-              ))}
-            </div>
-          </div>
-          <ImageSlot label={t.altReport} aspectRatio="4/5" src={reportImage} />
-        </Reveal>
-      </section>
-
-      <hr className="ff-divider" />
-
-      <Reveal as="section" className="ff-cta ff-reveal">
-        <div className="container">
-          <p className="ff-eyebrow">{t.ctaSectionEyebrow}</p>
-          <h2 className="ff-cta-title">
-            {t.ctaTitleLine1}
-            <br />
-            <span className="word-accent">{t.ctaTitleLine2}</span>
-          </h2>
-          <div className="ff-btn-row ff-cta-actions">
-            <a className="ff-btn ff-btn-primary" href="/#projects">
-              {t.ctaBack}
-            </a>
-            <a
-              className="ff-btn ff-btn-outline"
-              href="https://newdemo-financeflow.matteobagnato.dev/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t.ctaTryProduct}
-            </a>
-          </div>
-        </div>
-      </Reveal>
-      </div>
-    </>
+      <figure className="case-image case-image-wide"><img src={homeImage} alt={t.imageAlt.home} width="1600" height="1000" fetchPriority="high" /><figcaption>01 — {t.imageAlt.home}</figcaption></figure>
+      <section className="case-section section-shell"><p className="kicker">{t.overviewLabel}</p><div className="case-two-col"><h2>{t.overviewTitle}</h2><div>{t.overview.map((p) => <p key={p}>{p}</p>)}</div></div></section>
+      <section className="case-section section-shell"><p className="kicker">{t.decisionsLabel}</p><h2>{t.decisionsTitle}</h2><div className="decision-list">{t.decisions.map((decision, index) => <article key={decision.title}><span>{String(index + 1).padStart(2, '0')}</span><h3>{decision.title}</h3><p>{decision.text}</p></article>)}</div></section>
+      <figure className="case-image case-image-mid"><img src={transactionsImage} alt={t.imageAlt.transactions} width="1600" height="900" loading="lazy" /><figcaption>02 — {t.imageAlt.transactions}</figcaption></figure>
+      <section className="case-section section-shell"><p className="kicker">{t.architectureLabel}</p><h2>{t.architectureTitle}</h2><div className="architecture-list">{t.architecture.map((item) => <article key={item.label}><span>{item.label}</span><h3>{item.value}</h3><p>{item.text}</p></article>)}</div></section>
+      <section className="case-section section-shell interface-section"><div><p className="kicker">{t.interfaceLabel}</p><h2>{t.interfaceTitle}</h2><p>{t.interfaceText}</p></div><figure className="case-image"><img src={reportImage} alt={t.imageAlt.report} width="1200" height="1500" loading="lazy" /><figcaption>03 — {t.imageAlt.report}</figcaption></figure></section>
+      <section className="case-section section-shell"><p className="kicker">{t.constraintsLabel}</p><h2>{t.constraintsTitle}</h2><ul className="constraint-list">{t.constraints.map((constraint) => <li key={constraint}>{constraint}</li>)}</ul></section>
+      <section id="case-contact" className="case-closing"><div className="section-shell"><p className="kicker">{t.closingLabel}</p><h2>{t.closingTitle}</h2><p>{t.closingLead}</p><a className="button button-primary" href="mailto:contact@matteobagnato.dev">{t.contact}</a></div></section>
+    </main>
   );
 }

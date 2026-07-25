@@ -9,30 +9,16 @@ export function Navbar() {
   useNavSpy(hrefs);
 
   return (
-    <nav className="site-nav">
-      <a href="#hero" className="nav-logo">
-        <span className="nav-logo-dot" />
-        {siteText.navLogo}
-      </a>
-      <ul className="nav-links">
-        {navItems.map((item) => (
-          <li key={item.href}>
-            <a href={item.href}>{item.label}</a>
-          </li>
-        ))}
-        <li className="nav-spy" aria-hidden="true" />
-      </ul>
-      <button
-        type="button"
-        className="lang-toggle"
-        onClick={() => setLang(lang === 'en' ? 'it' : 'en')}
-        aria-label={lang === 'en' ? 'Switch to Italian' : 'Switch to English'}
-        data-cursor-label={lang === 'en' ? 'IT' : 'EN'}
-      >
-        <span className={`lang-opt ${lang === 'en' ? 'active' : ''}`}>EN</span>
-        <span className="lang-sep">/</span>
-        <span className={`lang-opt ${lang === 'it' ? 'active' : ''}`}>IT</span>
-      </button>
+    <nav className="site-nav" aria-label="Primary">
+      <a href="#top" className="nav-logo">{siteText.navLogo}</a>
+      <div className="nav-actions">
+        <ul className="nav-links">
+          {navItems.map((item) => <li key={item.href}><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+        <button type="button" className="lang-toggle" onClick={() => setLang(lang === 'en' ? 'it' : 'en')}>
+          {lang === 'en' ? 'IT' : 'EN'}
+        </button>
+      </div>
     </nav>
   );
 }

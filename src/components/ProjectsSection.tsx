@@ -1,136 +1,42 @@
-import { useState } from 'react';
-import { useT } from '../i18n';
-import type { Project } from '../types';
-import { useRevealOnView } from '../hooks/useRevealOnView';
-import { SectionHeader } from './SectionHeader';
-
-function getProjectTagClass(kind: Project['kind']) {
-  if (kind === 'Backend') {
-    return 'tag-be';
-  }
-  if (kind === 'Frontend') {
-    return 'tag-fe';
-  }
-  return 'tag-fs';
-}
+import {useT} from '../i18n';
+import homeImage from '../assets/financeflow/home.png';
+import {SectionHeader} from './SectionHeader';
 
 export function ProjectsSection() {
-  const { projects, projectsSectionText } = useT();
-  return (
-    <section id="projects" className="section section-surface">
-      <div className="container">
-        <SectionHeader label={projectsSectionText.label} title={projectsSectionText.title} />
-        <div className="projects-grid">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} delay={index + 1} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-type ProjectCardProps = {
-  project: Project;
-  delay: number;
-};
-
-function ProjectCard({ project, delay }: ProjectCardProps) {
-  const { projectsSectionText } = useT();
-  const [glowPosition, setGlowPosition] = useState({ x: '50%', y: '50%', opacity: 0 });
-  const [expanded, setExpanded] = useState(false);
-  const { ref, revealed } = useRevealOnView<HTMLElement>();
-
-  const toggle = () => setExpanded((v) => !v);
-
-  return (
-    <article
-      ref={ref}
-      data-tilt
-      data-cursor-code
-      className={`proj-card reveal reveal-delay-${delay} ${revealed ? 'visible' : ''} ${expanded ? 'expanded' : ''}`}
-      onPointerMove={(event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
-        const rotateX = -(((event.clientY - rect.top) / rect.height - 0.5) * 7);
-        const rotateY = ((event.clientX - rect.left) / rect.width - 0.5) * 7;
-        event.currentTarget.style.transform = `perspective(800px) rotateY(${rotateY}deg) rotateX(${rotateX}deg) translateZ(6px)`;
-        setGlowPosition({
-          x: `${((event.clientX - rect.left) / rect.width) * 100}%`,
-          y: `${((event.clientY - rect.top) / rect.height) * 100}%`,
-          opacity: 1,
-        });
-      }}
-      onPointerLeave={(event) => {
-        event.currentTarget.style.transform = '';
-        setGlowPosition((current) => ({ ...current, opacity: 0 }));
-      }}
-    >
-      <div
-        className="proj-glow"
-        style={
-          {
-            '--gx': glowPosition.x,
-            '--gy': glowPosition.y,
-            opacity: glowPosition.opacity,
-          } as React.CSSProperties
-        }
-      />
-      <div className="proj-header">
-        <span className={`proj-tag ${getProjectTagClass(project.kind)}`}>{project.kind}</span>
-      </div>
-      <p className="proj-num">{project.id} —</p>
-      <h3 className="proj-title">{project.title}</h3>
-      <p className="proj-desc">{project.description}</p>
-      <div className="proj-tech">
-        {project.tech.map((item) => (
-          <span key={item} className="tech-tag">
-            {item}
-          </span>
-        ))}
-      </div>
-
-      {project.commits && project.commits.length > 0 && (
-        <div className="proj-git" aria-hidden={!expanded}>
-          <div className="proj-git-inner">
-            <div className="git-header">
-              <span className="git-prompt">$ git log --oneline -4</span>
+    const {projects, projectsSectionText: t} = useT();
+    return (
+        <section id="work" className="section-shell work-section">
+            <SectionHeader label={t.label} title={t.title} intro={t.intro}/>
+            <div className="project-list">
+                {projects.map((project, index) => (
+                    <article className={`project-entry ${index === 0 ? 'project-featured' : ''}`} key={project.id}>
+                        <div className="project-marker" aria-hidden="true">{project.id}</div>
+                        <div className="project-main">
+                            <div className="project-meta"><span>{project.kind}</span><span>{project.status}</span></div>
+                            <h3>{project.title}</h3>
+                            <p className="project-problem">{project.problem}</p>
+                            {project.image ?
+                                <img className="project-image" src={homeImage} alt="FinanceFlow dashboard" width="1600"
+                                     height="1000" loading="lazy"/> : null}
+                            <div className="project-details">
+                                <div><span className="detail-label">{t.decisions}</span>
+                                    <ul>{project.decisions.map((decision) => <li key={decision}>{decision}</li>)}</ul>
+                                </div>
+                                <div><span className="detail-label">{t.outcome}</span><p>{project.outcome}</p></div>
+                            </div>
+                            <div className="project-actions">
+                                {project.href ? <a className="text-link" href={project.href}>{t.caseStudy}</a> : null}
+                                {project.demoHref ? <a className="text-link" href={project.demoHref} target="_blank"
+                                                       rel="noreferrer">{t.demo}</a> : null}
+                            </div>
+                        </div>
+                        <aside className="project-note"><span>Ruolo</span><p>{project.role}</p>
+                            <div className="tech-list">{project.tech.map((tech) => <span
+                                key={tech}>{tech}</span>)}</div>
+                        </aside>
+                    </article>
+                ))}
             </div>
-            {project.commits.map((commit) => (
-              <div key={commit.hash} className="git-line">
-                <span className="git-hash">{commit.hash}</span>
-                <span className="git-tag">{commit.tag ? `(${commit.tag})` : ''}</span>
-                <span className="git-msg">{commit.message}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <div className="proj-actions">
-        <a
-          href={project.href}
-          className="proj-cta btn btn-primary"
-          data-cursor-label="run ↵"
-          onClick={(e) => e.stopPropagation()}
-        >
-          {projectsSectionText.ctaTry}
-        </a>
-        {project.commits && project.commits.length > 0 && (
-          <button
-            type="button"
-            className="proj-toggle"
-            onClick={(e) => {
-              e.stopPropagation();
-              toggle();
-            }}
-            aria-expanded={expanded}
-            data-cursor-label={expanded ? 'collapse' : 'git log'}
-          >
-            <span className="proj-toggle-icon" aria-hidden="true" />
-            {expanded ? 'collapse' : 'git log'}
-          </button>
-        )}
-      </div>
-    </article>
-  );
+        </section>
+    );
 }

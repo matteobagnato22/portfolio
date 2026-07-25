@@ -1,19 +1,13 @@
-import { Reveal } from './Reveal';
+type Props = { label: string; title: string; intro?: string };
 
-type SectionHeaderProps = {
-  label: string;
-  title: string;
-  centered?: boolean;
-};
-
-export function SectionHeader({ label, title, centered = false }: SectionHeaderProps) {
+export function SectionHeader({ label, title, intro }: Props) {
   return (
-    <Reveal className={`reveal ${centered ? 'section-header-centered' : ''}`}>
-      <p className={`label ${centered ? 'label-centered' : ''}`}>{label}</p>
-      <h2
-        className="section-title"
-        dangerouslySetInnerHTML={{ __html: title.replace(/\n/g, '<br />') }}
-      />
-    </Reveal>
+    <header className="section-header">
+      <p className="kicker">{label}</p>
+      <div>
+        <h2>{title}</h2>
+        {intro ? <p>{intro}</p> : null}
+      </div>
+    </header>
   );
 }

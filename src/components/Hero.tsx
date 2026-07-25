@@ -1,52 +1,23 @@
 import { useT } from '../i18n';
-import { useTypewriter } from '../hooks/useTypewriter';
-import { HeroTerminal } from './HeroTerminal';
 
 export function Hero() {
-  const { heroText, typewriterPhrases } = useT();
-  const typedText = useTypewriter({ phrases: typewriterPhrases });
-
+  const { heroText } = useT();
   return (
-    <section id="hero" className="hero">
-      <div className="hero-noise" />
-      <div className="hero-grid" aria-hidden="true" />
-      <div className="hero-content">
-        <div className="hero-chip">
-          <span className="hero-chip-led" aria-hidden="true" />
-          {heroText.roleChip}
-        </div>
-        <h1 className="hero-name">
-          <span className="hero-line">
-            <span className="glitch-wrap">
-              <span className="word">{heroText.firstName}</span>
-              <span className="glitch-layer" aria-hidden="true">
-                {heroText.firstName}
-              </span>
-            </span>
-          </span>
-          <span className="hero-line">
-            <span className="word-accent">{heroText.lastName}</span>
-          </span>
-        </h1>
-        <div className="hero-typewriter">
-          <span className="tw-prefix" aria-hidden="true">$&nbsp;</span>
-          <span>{typedText}</span>
-          <span className="tw-cursor" />
-        </div>
-        <div className="hero-cta">
-          <a href="#projects" className="btn btn-primary" data-cursor-label="run ↵">
-            {heroText.ctaProjects}
-          </a>
-          <a href="#contact" className="btn btn-outline" data-cursor-label="echo ↗">
-            {heroText.ctaContact}
-          </a>
+    <section id="top" className="hero section-shell">
+      <div className="hero-index" aria-hidden="true">01</div>
+      <div className="hero-copy">
+        <p className="kicker">{heroText.kicker}</p>
+        <h1>{heroText.title}</h1>
+        <p className="hero-lead">{heroText.lead}</p>
+        <div className="hero-actions">
+          <a className="button button-primary" href="#contact">{heroText.ctaContact}</a>
+          <a className="text-link" href="#work">{heroText.ctaWork}</a>
         </div>
       </div>
-      <HeroTerminal />
-      <div className="hero-scroll">
-        <span>{heroText.scrollLabel}</span>
-        <div className="scroll-bar" />
-      </div>
+      <aside className="hero-note">
+        <span>{heroText.noteLabel}</span>
+        <p>{heroText.note}</p>
+      </aside>
     </section>
   );
 }

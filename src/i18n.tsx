@@ -1,661 +1,376 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { ContactLink, Experience, NavItem, Project, SkillBar, Stat } from './types';
+import {createContext, useContext, useEffect, useMemo, useState, type ReactNode} from 'react';
+import type {ContactLink, Experience, NavItem, Project} from './types';
 
 export type Lang = 'en' | 'it';
 
 type Dict = {
-  siteText: {
-    navLogo: string;
-    footerCopyright: string;
-    footerLocation: string;
-  };
-  heroText: {
-    roleChip: string;
-    firstName: string;
-    lastName: string;
-    ctaProjects: string;
-    ctaContact: string;
-    scrollLabel: string;
-  };
-  aboutSectionText: {
-    label: string;
-    title: string;
-    paragraphs: string[];
-  };
-  skillBars: SkillBar[];
-  skillsSectionText: {
-    label: string;
-    title: string;
-    proficiencyTitle: string;
-    quote: string;
-    architectureTitle: string;
-    devopsTitle: string;
-    testingTitle: string;
-  };
-  projectsSectionText: {
-    label: string;
-    title: string;
-    openProjectAriaLabel: string;
-    ctaTry: string;
-  };
-  experienceSectionText: {
-    label: string;
-    title: string;
-    timelineLabel: string;
-    activeBadge: string;
-  };
-  navItems: NavItem[];
-  typewriterPhrases: string[];
-  tickerItems: string[];
-  stats: Stat[];
-  architectureItems: string[];
-  devopsTools: string[];
-  testingTools: string[];
-  marqueePrimary: string[];
-  marqueeSecondary: string[];
-  projects: Project[];
-  experiences: Experience[];
-  contactLinks: ContactLink[];
-  financeflow: {
-    topbarBack: string;
-    productLabel: string;
-    eyebrowProduct: string;
-    heroLine1: string;
-    heroLine2: string;
-    heroLead: string;
-    ctaExplore: string;
-    ctaArchitecture: string;
-    visionEyebrow: string;
-    visionTitleLine1: string;
-    visionTitleLine2: string;
-    visionParas: string[];
-    featuresEyebrow: string;
-    featuresTitle: string;
-    featuresLead: string;
-    platformFeatures: { index: string; title: string; description: string }[];
-    techEyebrow: string;
-    techTitle: string;
-    architectureItems: { label: string; value: string; description: string }[];
-    audienceEyebrow: string;
-    audienceTitle: string;
-    audiences: { title: string; description: string }[];
-    philosophyEyebrow: string;
-    philosophyQuote: string;
-    philosophyParas: string[];
-    ctaSectionEyebrow: string;
-    ctaTitleLine1: string;
-    ctaTitleLine2: string;
-    ctaBack: string;
-    ctaTryProduct: string;
-    altDashboard: string;
-    altTransactions: string;
-    altReport: string;
-  };
+    siteText: { navLogo: string; footerCopyright: string; footerLocation: string };
+    navItems: NavItem[];
+    heroText: {
+        kicker: string;
+        title: string;
+        lead: string;
+        ctaContact: string;
+        ctaWork: string;
+        noteLabel: string;
+        note: string
+    };
+    projectsSectionText: {
+        label: string;
+        title: string;
+        intro: string;
+        caseStudy: string;
+        demo: string;
+        decisions: string;
+        outcome: string
+    };
+    aboutSectionText: { label: string; title: string; paragraphs: string[] };
+    skillsSectionText: { label: string; title: string; intro: string; practices: { title: string; text: string }[] };
+    experienceSectionText: { label: string; title: string; intro: string; activeBadge: string };
+    contactText: { label: string; title: string; lead: string; availability: string };
+    projects: Project[];
+    experiences: Experience[];
+    contactLinks: ContactLink[];
+    financeflow: {
+        back: string;
+        label: string;
+        title: string;
+        lead: string;
+        contact: string;
+        demo: string;
+        overviewLabel: string;
+        overviewTitle: string;
+        overview: string[];
+        decisionsLabel: string;
+        decisionsTitle: string;
+        decisions: { title: string; text: string }[];
+        architectureLabel: string;
+        architectureTitle: string;
+        architecture: { label: string; value: string; text: string }[];
+        interfaceLabel: string;
+        interfaceTitle: string;
+        interfaceText: string;
+        constraintsLabel: string;
+        constraintsTitle: string;
+        constraints: string[];
+        closingLabel: string;
+        closingTitle: string;
+        closingLead: string;
+        imageAlt: { home: string; transactions: string; report: string };
+    };
 };
 
-const sharedTickerItems = [
-  "<span class='c'>@RestController</span> <span class='k'>public class</span> <span class='n'>UserController</span>",
-  "<span class='k'>const</span> <span class='n'>useStore</span> = <span class='c'>create&lt;T&gt;</span>((set) =&gt; ({ ... }))",
-  "<span class='c'>@Service</span> <span class='k'>public class</span> <span class='n'>OrderService</span> <span class='k'>implements</span> <span class='n'>IOrderService</span>",
-  "<span class='k'>type</span> <span class='n'>ApiResponse&lt;T&gt;</span> = { data: T; status: <span class='s'>'ok'</span> | <span class='s'>'error'</span> }",
-  "<span class='k'>SELECT</span> u.*, o.<span class='n'>total</span> <span class='k'>FROM</span> users u <span class='k'>JOIN</span> orders o <span class='k'>ON</span> u.id = o.user_id",
-  "<span class='k'>docker</span> compose up <span class='c'>--build -d</span>",
-  "<span class='c'>@KafkaListener</span>(topics = <span class='s'>\"order-events\"</span>)",
-  "<span class='k'>git</span> commit -m <span class='s'>\"feat: implement CQRS pattern for orders\"</span>",
-  "<span class='c'>@Test</span> <span class='n'>givenValidUser_whenCreate_thenReturnCreated</span>()",
+const projectsIt: Project[] = [
+    {
+        id: '01',
+        title: 'FinanceFlow',
+        kind: 'Prodotto full stack',
+        status: 'Case study',
+        problem: 'Rendere la gestione finanziaria leggibile, senza trasformarla in una sequenza di schermate scollegate.',
+        role: 'Progettazione e sviluppo end-to-end.',
+        decisions: ['Dati e flussi al centro dell’interfaccia.',
+            'Backend Spring Boot e API REST separati.',
+            'Report, calendario e transazioni come un unico sistema.'],
+        outcome: 'Una piattaforma dimostrabile con dashboard, analisi e un’architettura pensata per evolvere.',
+        tech: ['Java 17', 'Spring Boot', 'React', 'PostgreSQL', 'Docker'],
+        href: '/financeflow',
+        demoHref: 'https://newdemo-financeflow.matteobagnato.dev/',
+        image: 'home'
+    },
+    {
+        id: '02',
+        title: 'LeaveManager',
+        kind: 'Prodotto full stack',
+        status: 'Live',
+        problem: 'Dare a team e responsabili una vista condivisa su ferie, permessi e approvazioni.',
+        role: 'Architettura applicativa e sviluppo full stack.',
+        decisions: ['Calendario condiviso come punto di orientamento.',
+            'Flusso di approvazione esplicito.',
+            'Notifiche e stato sempre tracciabili.'],
+        outcome: 'Un flusso operativo più leggibile per richiesta, revisione e comunicazione interna.',
+        tech: ['Node.js', 'React', 'TypeScript', 'PostgreSQL'],
+        demoHref: 'https://leavemanager.matteobagnato.dev/'
+    },
+    {
+        id: '03',
+        title: 'CoachTracker',
+        kind: 'Prodotto full stack',
+        status: 'In corso',
+        problem: 'Ridurre la frammentazione tra chat, fogli di calcolo e PDF utilizzati dai personal trainer per seguire i propri clienti.',
+        role: 'Backend, dashboard amministrativa, utente.',
+        decisions: [
+            'Editor dedicato alla creazione di schede di allenamento personalizzate',
+            'Storico completo dei progressi con confronto nel tempo',
+            'Architettura progettata per supportare più coach e più clienti'
+        ],
+        outcome: 'Piattaforma pensata per personal trainer che semplifica la gestione dei clienti, la creazione dei programmi di allenamento e il monitoraggio continuo dei risultati.',
+        tech: ['Java', 'Spring Boot', 'Spring Security', 'React', 'PostgreSQL']
+    },
+    {
+        id: '04',
+        title: 'Ticketing System',
+        kind: 'Sistema in sviluppo',
+        status: 'In corso',
+        problem: 'Collegare richiesta utente, priorità, SLA e lavoro amministrativo in un unico percorso.',
+        role: 'Backend, sicurezza e dashboard amministrativa.',
+        decisions: ['Ruoli e permessi trattati come requisito di prodotto.',
+            'Priorità e SLA visibili nel flusso.',
+            'Dashboard orientata alle eccezioni.'],
+        outcome: 'Una base applicativa pronta a far crescere workflow e controllo operativo.',
+        tech: ['Java', 'Spring Boot', 'Spring Security', 'React', 'PostgreSQL']
+    },
 ];
 
-const sharedDevopsTools = ['Docker', 'Docker Compose', 'GitLab CI / Jenkins', 'Nginx'];
-const sharedTestingTools = ['JUnit 5', 'Mockito'];
-const sharedMarqueePrimary = ['Java 17', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'Docker', 'Git'];
-const sharedMarqueeSecondary = [
-  'Spring Security',
-  'Camunda',
-  'SQL',
-  'Kafka',
-  'Node.js',
-  'Vite',
-  'Tailwind CSS',
-  'JUnit 5',
+const projectsEn: Project[] = [
+    {
+        ...projectsIt[0],
+        kind: 'Full-stack product',
+        status: 'Case study',
+        problem: 'Make financial management readable without turning it into disconnected screens.',
+        role: 'End-to-end product design and development.',
+        decisions: ['Data and flows drive the interface.', 'Spring Boot backend and separate REST APIs.', 'Reports, calendar, and transactions act as one system.'],
+        outcome: 'A demonstrable platform with dashboards, analysis, and an architecture designed to evolve.'
+    },
+    {
+        ...projectsIt[1],
+        kind: 'Full-stack product',
+        status: 'Live',
+        problem: 'Give teams and managers a shared view of time off, approvals, and availability.',
+        role: 'Application architecture and full-stack development.',
+        decisions: ['A shared calendar provides orientation.', 'Approval is an explicit workflow.', 'Notifications and state remain traceable.'],
+        outcome: 'A clearer operational flow for requests, review, and internal communication.'
+    },
+    {
+        ...projectsIt[2],
+        kind: 'Full-stack product',
+        status: 'In progress',
+        problem: 'Centralize client management, workout plans, progress tracking, and coach-athlete communication in a single platform.',
+        role: 'Backend, frontend, security, and admin dashboard.',
+        decisions: [
+            'A dedicated workout plan builder is a core product feature.',
+            'Progress history and performance trends are first-class citizens.',
+            'The architecture is designed to support multiple coaches and clients.'
+        ],
+        outcome: 'A highly customizable coaching platform that enables personal trainers to manage clients, create training programs, and monitor progress from a single application.'
+    },
+    {
+        ...projectsIt[3],
+        kind: 'System in progress',
+        status: 'In progress',
+        problem: 'Connect user requests, priority, SLAs, and administration in one workflow.',
+        role: 'Backend, security, and admin dashboard.',
+        decisions: ['Roles and permissions are product requirements.', 'Priority and SLAs remain visible in the flow.', 'The dashboard focuses on exceptions.'],
+        outcome: 'An application foundation ready to grow workflows and operational control.'
+    },
 ];
 
 const it: Dict = {
-  siteText: {
-    navLogo: 'matteobagnato.dev',
-    footerCopyright: '© 2026 Matteo Bagnato · Fatto a mano a botte di caffè',
-    footerLocation: 'Roma, IT',
-  },
-  heroText: {
-    roleChip: 'Fullstack Developer',
-    firstName: 'Matteo',
-    lastName: 'Bagnato',
-    ctaProjects: 'Guarda cosa ho fatto',
-    ctaContact: 'Scrivimi ↗︎',
-    scrollLabel: 'scroll',
-  },
-  aboutSectionText: {
-    label: 'Chi sono',
-    title: 'Sviluppo software.\nSenza complicarlo.',
-    paragraphs: [
-      'Mi piace entrare nei dettagli tecnici delle cose: capire i flussi, individuare colli di bottiglia, analizzare comportamenti e trovare soluzioni concrete.',
-
-      'Tendo ad avere un approccio molto pratico. Preferisco sistemi chiari, leggibili e che reggano bene nel tempo rispetto a soluzioni inutilmente complesse.',
-
-      'Fuori dal lavoro finisco spesso a costruire, automatizzare o ottimizzare qualcosa: software, setup, workflow o progetti personali. Più che usare strumenti, mi interessa capire come funzionano.',
-
-      'Gran parte di quello che imparo nasce dalla curiosità tecnica e dal voler mettere mano direttamente ai problemi.',
-    ],
-  },
-  skillBars: [
-    { label: 'Java / Spring', value: 93, tone: 'orange' },
-    { label: 'React / TS', value: 90, tone: 'blue' },
-    { label: 'PostgreSQL', value: 82, tone: 'green' },
-    { label: 'Docker / K8s', value: 75, tone: 'blue' },
-  ],
-  skillsSectionText: {
-    label: 'Stack tecnico',
-    title: 'Cosa so usare',
-    proficiencyTitle: 'Proficiency',
-    quote:
-      '"Scrivo codice per chi dovrà leggerlo, non solo per la macchina. Se tra sei mesi ci rimetto mano e non capisco nulla, ho fallito io, non il computer."',
-    architectureTitle: 'Architetture',
-    devopsTitle: 'DevOps & Tools',
-    testingTitle: 'Testing',
-  },
-  projectsSectionText: {
-    label: 'Portfolio',
-    title: 'Progetti personali',
-    openProjectAriaLabel: 'Apri',
-    ctaTry: 'Esplora',
-  },
-  experienceSectionText: {
-    label: 'Carriera',
-    title: 'Sistemi su cui ho lavorato',
-    timelineLabel: 'TIMELINE',
-    activeBadge: '● in corso',
-  },
-  navItems: [
-    { href: '#about', label: 'About' },
-    { href: '#skills', label: 'Stack' },
-    { href: '#projects', label: 'Progetti' },
-    { href: '#experience', label: 'Carriera' },
-    { href: '#contact', label: 'Contatti' },
-  ],
-  typewriterPhrases: [
-    'Java Backend Developer.',
-    'Spring Boot Developer.',
-    'React TypeScript Developer.',
-    'Risolvo problemi.',
-  ],
-  tickerItems: sharedTickerItems,
-  stats: [
-    { value: '3', sup: '+', label: 'Anni di esperienza' },
-    { value: '6', sup: '+', label: 'Progetti sviluppati' },
-    { value: '0', sup: '', label: 'Bug in prod*' },
-  ],
-  architectureItems: [
-    'Monolitico',
-    'Architettura a Microservizi',
-    'BPM / Workflow (Camunda)',
-    'RESTful API',
-    'Integrazioni con sistemi esterni',
-  ],
-  devopsTools: sharedDevopsTools,
-  testingTools: sharedTestingTools,
-  marqueePrimary: sharedMarqueePrimary,
-  marqueeSecondary: sharedMarqueeSecondary,
-  projects: [
-    {
-      id: '01',
-      title: 'FinanceFlow',
-      kind: 'Fullstack',
-      description: 'Gestionale per monitorare e tracciare le spese quotidiane.',
-      tech: ['Java 17', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'Docker'],
-      href: '/financeflow',
-      commits: [
-        { hash: 'a1f2c8e', tag: 'v1.2', message: 'feat: report mensile con export PDF' },
-        { hash: '7d34b91', message: 'perf: query aggregate con index su date_idx' },
-        { hash: 'c92ee04', message: 'fix: timezone su transazioni pre-mezzanotte' },
-        { hash: 'b1e7a32', tag: 'v1.0', message: 'init: API REST + dashboard React' },
-      ],
+    siteText: {navLogo: 'matteo bagnato', footerCopyright: '© 2026 Matteo Bagnato', footerLocation: 'Roma, IT'},
+    navItems: [{href: '#work', label: 'Lavori'}, {href: '#approach', label: 'Approccio'}, {
+        href: '#experience',
+        label: 'Esperienza'
+    }, {href: '#contact', label: 'Contatti'}],
+    heroText: {
+        kicker: 'Software developer · Roma',
+        title: 'Costruisco software che regge quando il problema diventa reale.',
+        lead: 'Backend, integrazioni e prodotti web pensati per essere chiari oggi e manutenibili domani.',
+        ctaContact: 'Parliamone',
+        ctaWork: 'Vedi i lavori',
+        noteLabel: 'Appunto di lavoro',
+        note: 'Curiosità tecnica, attenzione ai dettagli e una preferenza netta per sistemi che non complicano ciò che devono risolvere.'
     },
-    {
-      id: '02',
-      title: 'LeaveManager',
-      kind: 'Fullstack',
-      description: "Applicativo di gestione per ferie e permessi. Tutto a colpo d'occhio.",
-      tech: ['NodeJS', 'React', 'TypeScript', 'PostgreSQL'],
-      href: 'https://leavemanager.matteobagnato.dev/',
-      commits: [
-        { hash: '4e8d2a1', tag: 'live', message: 'feat: calendario condiviso team' },
-        { hash: 'f0bc619', message: 'feat: notifiche email su approvazione' },
-        { hash: '2a91c4d', message: 'refactor: state management con zustand' },
-        { hash: '9b1e08f', message: 'init: schema DB + auth JWT' },
-      ],
+    projectsSectionText: {
+        label: 'Lavori selezionati',
+        title: 'Il prodotto prima del rumore.',
+        intro: 'Tre sistemi diversi, raccontati attraverso problemi, vincoli e decisioni tecniche.',
+        caseStudy: 'Leggi il case study',
+        demo: 'Apri la demo',
+        decisions: 'Decisioni',
+        outcome: 'Esito'
     },
-    {
-      id: '03',
-      title: 'Ticketing System',
-      kind: 'Fullstack',
-      description: 'Un sistema di ticketing. doppia faccia: utente e dashboard admin.',
-      tech: ['Java', 'Spring Boot', 'Spring Security', 'React', 'TypeScript', 'PostgreSQL'],
-      href: '#',
-      commits: [
-        { hash: '6f3a8d2', tag: 'WIP', message: 'feat: priorità + SLA tracking' },
-        { hash: 'e4c19b7', message: 'feat: dashboard admin con filtri avanzati' },
-        { hash: '8d2a05c', message: 'feat: ruoli + permessi via Spring Security' },
-        { hash: '1b9e7f4', message: 'init: backend Spring Boot + frontend React' },
-      ],
+    aboutSectionText: {
+        label: 'Metodo',
+        title: 'Capire prima di aggiungere.',
+        paragraphs: ['Lavoro bene nei sistemi che hanno già una storia: leggo i flussi, individuo i punti fragili e intervengo senza spezzare ciò che funziona.', 'Mi interessa il confine tra dettaglio tecnico e utilità concreta. Architettura, query, integrazioni e interfacce devono rendere il lavoro delle persone più leggibile, non più complicato.']
     },
-  ],
-  experiences: [
-    {
-      period: '2023 - Oggi',
-      role: 'Software Developer',
-      company: 'Dedagroup · Roma (Ibrido)',
-      description:
-        'Lavoro su applicazioni enterprise per la Pubblica Amministrazione, principalmente lato backend con Java/Spring Boot.\n\n' +
-        'Mi occupo di evolutive, integrazioni con servizi esterni, e ottimizzazione di query SQL anche su flussi Camunda. Una buona parte del lavoro è su codice già esistente: capire come funziona, sistemarlo e migliorarlo senza rompere nulla.\n\n' +
-        'Seguo tutto il ciclo: sviluppo, test, rilascio su ambienti containerizzati e supporto post-deploy. Spesso lavorando direttamente su ambienti reali, dove stabilità e performance non sono opzionali.',
-      tech: ['Java 17', 'Spring Boot', 'React TS', 'Docker', 'SQL', 'Camunda', 'PostgreSQL', 'REST API'],
-      active: true,
+    skillsSectionText: {
+        label: 'Pratica',
+        title: 'Gli strumenti contano quando sostengono una scelta.',
+        intro: 'Non una lista di percentuali: aree in cui porto metodo e responsabilità.',
+        practices: [{
+            title: 'Sistemi backend',
+            text: 'Java, Spring Boot, API REST e integrazioni costruite per restare osservabili e modificabili.'
+        }, {
+            title: 'Dati e performance',
+            text: 'PostgreSQL, query e modelli temporali trattati come parte del prodotto, non come dettaglio finale.'
+        }, {title: 'Consegna', text: 'Docker, test e ambienti ripetibili per arrivare al rilascio con meno sorprese.'}]
     },
-  ],
-  contactLinks: [
-    { label: 'Email', href: 'mailto:contact@matteobagnato.dev' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/matteo-bagnato/', external: true },
-    { label: 'GitHub', href: 'https://github.com/matteobagnato22', external: true },
-  ],
-  financeflow: {
-    topbarBack: '← Torna al portfolio',
-    productLabel: 'Prodotto · 2023',
-    eyebrowProduct: 'Finance Flow',
-    heroLine1: 'Finance',
-    heroLine2: 'Flow.',
-    heroLead:
-      'Una piattaforma per trasformare la gestione finanziaria in un sistema leggibile, strutturato e orientato alle decisioni.',
-    ctaExplore: 'Esplora la piattaforma',
-    ctaArchitecture: 'Architettura',
-    visionEyebrow: 'Visione',
-    visionTitleLine1: 'Dati chiari.',
-    visionTitleLine2: 'Decisioni migliori.',
-    visionParas: [
-      'Molti strumenti permettono di registrare entrate e uscite, ma pochi riescono a raccontare con precisione come cambia il comportamento finanziario nel tempo.',
-      'FinanceFlow è progettato attorno ai dati: transazioni, categorie, calendario e report collaborano per creare un ambiente operativo leggibile, ordinato e utile anche nella pianificazione futura.',
-      "L'obiettivo non è solo registrare, ma anche capire. E capire significa poter decidere meglio.",
-    ],
-    featuresEyebrow: 'Funzionalità',
-    featuresTitle: 'Cosa puoi fare con FinanceFlow',
-    featuresLead:
-      'Ogni area del prodotto è pensata per rendere più semplice il controllo delle operazioni, la lettura dei movimenti e la comprensione dei dati nel tempo.',
-    platformFeatures: [
-      {
-        index: '01',
-        title: 'Controllo delle spese',
-        description:
-          'Monitora ogni transazione e organizza le spese per categoria. Comprendi immediatamente dove va il denaro, mese dopo mese.',
-      },
-      {
-        index: '02',
-        title: 'Calendario finanziario',
-        description:
-          'Visualizza scadenze, addebiti ricorrenti e movimenti futuri. Anticipa le uscite e pianifica con più lucidità.',
-      },
-      {
-        index: '03',
-        title: 'Analisi dei dati',
-        description:
-          'Dashboard e report per individuare pattern di spesa, trend mensili e distribuzione delle categorie nel tempo.',
-      },
-      {
-        index: '04',
-        title: 'Gestione categorie',
-        description:
-          'Sistema flessibile per organizzare le operazioni e mantenere una struttura coerente dei dati finanziari.',
-      },
-    ],
-    techEyebrow: 'Tecnologia',
-    techTitle: 'Architettura della piattaforma',
-    architectureItems: [
-      {
-        label: 'Backend',
-        value: 'Java · Spring Boot',
-        description: 'API REST per stabilità e gestione robusta dei dati.',
-      },
-      {
-        label: 'Frontend',
-        value: 'React',
-        description: 'Interfaccia progettata per lettura immediata dei dati.',
-      },
-      {
-        label: 'Database',
-        value: 'Relazionale',
-        description: 'Struttura ottimizzata per analisi temporali e insight.',
-      },
-      {
-        label: 'Infrastruttura',
-        value: 'Docker',
-        description: 'Ambienti isolati e deploy rapidi e ripetibili.',
-      },
-    ],
-    audienceEyebrow: 'Destinatari',
-    audienceTitle: 'Per chi è FinanceFlow',
-    audiences: [
-      {
-        title: 'Utenti avanzati',
-        description:
-          'Chi vuole analizzare il proprio comportamento finanziario nel tempo e prendere decisioni basate sui dati.',
-      },
-      {
-        title: 'Piccoli team',
-        description:
-          'Organizzazioni che necessitano di una visione chiara e condivisa delle finanze operative.',
-      },
-    ],
-    philosophyEyebrow: 'Filosofia',
-    philosophyQuote: '"Le decisioni finanziarie migliori nascono da dati chiari."',
-    philosophyParas: [
-      'FinanceFlow non è progettato soltanto per registrare spese, ma per trasformare i dati economici in informazioni utili e azionabili.',
-      "L'obiettivo è rendere immediatamente leggibili i pattern che influenzano la gestione del denaro, e farlo con un'interfaccia che <strong>non richiede formazione</strong>.",
-    ],
-    ctaSectionEyebrow: 'Inizia',
-    ctaTitleLine1: 'Prendi il controllo',
-    ctaTitleLine2: 'delle tue finanze.',
-    ctaBack: 'Torna ai progetti',
-    ctaTryProduct: 'Prova il prodotto',
-    altDashboard: 'Dashboard',
-    altTransactions: 'Transazioni',
-    altReport: 'Report',
-  },
+    experienceSectionText: {
+        label: 'Esperienza',
+        title: 'Sistemi con conseguenze reali.',
+        intro: 'Lavoro su applicazioni enterprise per la Pubblica Amministrazione, dove affidabilità e performance sono requisiti quotidiani.',
+        activeBadge: 'In corso'
+    },
+    contactText: {
+        label: 'Contatto',
+        title: 'Hai un sistema da rendere più chiaro?',
+        lead: 'Scrivimi: parliamo del problema prima ancora della tecnologia.',
+        availability: 'Disponibile per confronti e collaborazioni.'
+    },
+    projects: projectsIt,
+    experiences: [{
+        period: '2023 — oggi',
+        role: 'Software Developer',
+        company: 'Dedagroup · Roma (ibrido)',
+        description: 'Sviluppo ed evolvo applicazioni enterprise per la Pubblica Amministrazione. Lavoro su backend Java/Spring Boot, integrazioni esterne, query SQL e workflow Camunda, seguendo sviluppo, test, rilascio e supporto post-deploy.',
+        tech: ['Java 17', 'Spring Boot', 'SQL', 'Camunda', 'Docker', 'PostgreSQL'],
+        active: true
+    }],
+    contactLinks: [{label: 'Email', href: 'mailto:contact@matteobagnato.dev'}, {
+        label: 'LinkedIn',
+        href: 'https://linkedin.com/in/matteo-bagnato/',
+        external: true
+    }, {label: 'GitHub', href: 'https://github.com/matteobagnato22', external: true}],
+    financeflow: {
+        back: 'Torna ai lavori',
+        label: 'Case study · FinanceFlow',
+        title: 'Trasformare dati finanziari in decisioni leggibili.',
+        lead: 'Un prodotto personale che unisce registrazione, calendario e report in un ambiente operativo coerente.',
+        contact: 'Parliamone',
+        demo: 'Apri la demo',
+        overviewLabel: 'Contesto',
+        overviewTitle: 'Non basta registrare: bisogna poter capire.',
+        overview: ['FinanceFlow nasce dall’idea che la gestione personale non debba essere una successione di dati isolati.', 'Transazioni, categorie, calendario e report sono stati progettati come parti dello stesso percorso: registrare, leggere, confrontare, decidere.'],
+        decisionsLabel: 'Decisioni di progetto',
+        decisionsTitle: 'Dare struttura prima di aggiungere funzionalità.',
+        decisions: [{
+            title: 'Un modello temporale',
+            text: 'Le operazioni e gli aggregati rendono leggibile l’evoluzione nel tempo, non solo il saldo di oggi.'
+        }, {
+            title: 'Un’interfaccia operativa',
+            text: 'Dashboard, calendario e report sono punti di vista sullo stesso dato, non moduli indipendenti.'
+        }, {
+            title: 'Un rilascio ripetibile',
+            text: 'Containerizzazione e servizi separati mantengono sviluppo e deploy comprensibili.'
+        }],
+        architectureLabel: 'Architettura',
+        architectureTitle: 'Una base semplice da estendere.',
+        architecture: [{
+            label: 'Backend',
+            value: 'Java · Spring Boot',
+            text: 'API REST, servizi applicativi e regole di dominio.'
+        }, {
+            label: 'Frontend',
+            value: 'React · TypeScript',
+            text: 'Interfaccia focalizzata sulla lettura del dato.'
+        }, {
+            label: 'Dati',
+            value: 'PostgreSQL',
+            text: 'Modello relazionale per operazioni e analisi temporali.'
+        }, {label: 'Consegna', value: 'Docker', text: 'Ambienti isolati e ripetibili.'}],
+        interfaceLabel: 'Interfaccia',
+        interfaceTitle: 'La complessità resta nei dati, non nel gesto.',
+        interfaceText: 'Le schermate mostrano tre livelli della stessa esperienza: quadro generale, operatività quotidiana e lettura retrospettiva.',
+        constraintsLabel: 'Vincoli e apprendimento',
+        constraintsTitle: 'Le parti che richiedono più attenzione.',
+        constraints: ['Mantenere le analisi temporali veloci quando cresce lo storico.', 'Evitare che il reporting perda la chiarezza operativa.', 'Far evolvere API e interfaccia senza rompere i flussi esistenti.'],
+        closingLabel: 'Prossimo passo',
+        closingTitle: 'Un buon sistema parte da una domanda ben posta.',
+        closingLead: 'Se stai lavorando a un prodotto o a un processo difficile da leggere, confrontiamoci.',
+        imageAlt: {
+            home: 'Dashboard FinanceFlow',
+            transactions: 'Elenco transazioni FinanceFlow',
+            report: 'Report FinanceFlow'
+        }
+    },
 };
 
 const en: Dict = {
-  siteText: {
-    navLogo: 'matteobagnato.dev',
-    footerCopyright: '© 2026 Matteo Bagnato · Handcrafted and fueled by caffeine',
-    footerLocation: 'Rome, IT',
-  },
-  heroText: {
-    roleChip: 'Fullstack Developer',
-    firstName: 'Matteo',
-    lastName: 'Bagnato',
-    ctaProjects: 'See what I’ve built',
-    ctaContact: 'Get in touch ↗︎',
-    scrollLabel: 'scroll',
-  },
-  aboutSectionText: {
-    label: 'About',
-    title: 'Building software.\nWithout overengineering it.',
-    paragraphs: [
-      'I enjoy getting into the technical details of things: understanding flows, identifying bottlenecks, analyzing behavior and finding practical solutions.',
-
-      'I naturally lean toward a pragmatic approach. I prefer systems that are clear, maintainable and reliable over solutions that are unnecessarily complex.',
-
-      'Outside of work, I often end up building, automating or optimizing something: software, setups, workflows or personal projects. More than simply using tools, I like understanding how they work.',
-
-      'A large part of what I learn comes from technical curiosity and the habit of getting hands-on with problems directly.',
-    ],
-  },
-  skillBars: [
-    { label: 'Java / Spring', value: 93, tone: 'orange' },
-    { label: 'React / TS', value: 90, tone: 'blue' },
-    { label: 'PostgreSQL', value: 82, tone: 'green' },
-    { label: 'Docker / K8s', value: 75, tone: 'blue' },
-  ],
-  skillsSectionText: {
-    label: 'Tech Stack',
-    title: 'What I work with',
-    proficiencyTitle: 'Proficiency',
-    quote:
-        '"I write code for the people who will maintain it, not just for the machine executing it. If I revisit it six months later and can’t understand it anymore, then I failed — not the computer."',
-    architectureTitle: 'Architectures',
-    devopsTitle: 'DevOps & Tooling',
-    testingTitle: 'Testing',
-  },
-  projectsSectionText: {
-    label: 'Portfolio',
-    title: 'Personal Projects',
-    openProjectAriaLabel: 'Open',
-    ctaTry: 'Explore',
-  },
-  experienceSectionText: {
-    label: 'Experience',
-    title: 'Real-world Systems',
-    timelineLabel: 'TIMELINE',
-    activeBadge: '● ongoing',
-  },
-  navItems: [
-    { href: '#about', label: 'About' },
-    { href: '#skills', label: 'Stack' },
-    { href: '#projects', label: 'Projects' },
-    { href: '#experience', label: 'Experience' },
-    { href: '#contact', label: 'Contact' },
-  ],
-  typewriterPhrases: [
-    'Java Backend Developer.',
-    'Spring Boot Developer.',
-    'React TypeScript Developer.',
-    'I solve problems.',
-  ],
-  tickerItems: sharedTickerItems,
-  stats: [
-    { value: '3', sup: '+', label: 'Years of experience' },
-    { value: '6', sup: '+', label: 'Projects delivered' },
-    { value: '0', sup: '', label: 'Production bugs*' },
-  ],
-  architectureItems: [
-    'Monolithic Architecture',
-    'Microservices Architecture',
-    'BPM / Workflow (Camunda)',
-    'RESTful APIs',
-    'Third-party System Integrations',
-  ],
-  devopsTools: sharedDevopsTools,
-  testingTools: sharedTestingTools,
-  marqueePrimary: sharedMarqueePrimary,
-  marqueeSecondary: sharedMarqueeSecondary,
-  projects: [
-    {
-      id: '01',
-      title: 'FinanceFlow',
-      kind: 'Fullstack',
-      description: 'Financial management platform for tracking and monitoring daily expenses.',
-      tech: ['Java 17', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'Docker'],
-      href: '/financeflow',
-      commits: [
-        { hash: 'a1f2c8e', tag: 'v1.2', message: 'feat: monthly reporting with PDF export' },
-        { hash: '7d34b91', message: 'perf: optimized aggregate queries with date indexes' },
-        { hash: 'c92ee04', message: 'fix: timezone handling for pre-midnight transactions' },
-        { hash: 'b1e7a32', tag: 'v1.0', message: 'init: REST API + React dashboard' },
-      ],
+    ...it,
+    siteText: {navLogo: 'matteo bagnato', footerCopyright: '© 2026 Matteo Bagnato', footerLocation: 'Rome, IT'},
+    navItems: [{href: '#work', label: 'Work'}, {href: '#approach', label: 'Approach'}, {
+        href: '#experience',
+        label: 'Experience'
+    }, {href: '#contact', label: 'Contact'}],
+    heroText: {
+        kicker: 'Software developer · Rome',
+        title: 'I build software that holds when the problem becomes real.',
+        lead: 'Backend, integrations, and web products designed to be clear today and maintainable tomorrow.',
+        ctaContact: 'Start a conversation',
+        ctaWork: 'See the work',
+        noteLabel: 'Working note',
+        note: 'Technical curiosity, care for detail, and a clear preference for systems that do not complicate what they are meant to solve.'
     },
-    {
-      id: '02',
-      title: 'LeaveManager',
-      kind: 'Fullstack',
-      description: 'Leave and time-off management platform. Everything at a glance.',
-      tech: ['NodeJS', 'React', 'TypeScript', 'PostgreSQL'],
-      href: 'https://leavemanager.matteobagnato.dev/',
-      commits: [
-        { hash: '4e8d2a1', tag: 'live', message: 'feat: shared team calendar' },
-        { hash: 'f0bc619', message: 'feat: approval email notifications' },
-        { hash: '2a91c4d', message: 'refactor: migrated state management to Zustand' },
-        { hash: '9b1e08f', message: 'init: DB schema + JWT auth' },
-      ],
+    projectsSectionText: {
+        label: 'Selected work',
+        title: 'The product before the noise.',
+        intro: 'Three different systems, told through problems, constraints, and technical decisions.',
+        caseStudy: 'Read the case study',
+        demo: 'Open the demo',
+        decisions: 'Decisions',
+        outcome: 'Outcome'
     },
-    {
-      id: '03',
-      title: 'Ticketing System',
-      kind: 'Fullstack',
-      description: 'A ticketing platform with both user-facing and admin-side workflows.',
-      tech: ['Java', 'Spring Boot', 'Spring Security', 'React', 'TypeScript', 'PostgreSQL'],
-      href: '#',
-      commits: [
-        { hash: '6f3a8d2', tag: 'WIP', message: 'feat: priority management + SLA tracking' },
-        { hash: 'e4c19b7', message: 'feat: admin dashboard with advanced filters' },
-        { hash: '8d2a05c', message: 'feat: role-based permissions via Spring Security' },
-        { hash: '1b9e7f4', message: 'init: Spring Boot backend + React frontend' },
-      ],
+    aboutSectionText: {
+        label: 'Method',
+        title: 'Understand before adding.',
+        paragraphs: ['I work well in systems that already have a history: I read the flows, find fragile points, and improve them without breaking what works.', 'I care about the boundary between technical detail and practical value. Architecture, queries, integrations, and interfaces should make people’s work easier to read, not harder.']
     },
-  ],
-  experiences: [
-    {
-      period: '2023 - Present',
-      role: 'Software Developer',
-      company: 'Dedagroup · Rome (Hybrid)',
-      description:
-          'I work on enterprise applications for the Italian Public Administration, mainly focused on backend development with Java and Spring Boot.\n\n' +
-          'My work includes feature development, third-party integrations, and SQL query optimization, often within Camunda-based workflow systems. A large part of the job involves existing codebases: understanding how they work, improving them safely, and making changes without breaking production flows.\n\n' +
-          'I’m involved throughout the entire lifecycle: development, testing, deployments on containerized environments, and post-release support. Most of the time this happens directly on real systems, where reliability and performance are not optional.',
-      tech: ['Java 17', 'Spring Boot', 'React TS', 'Docker', 'SQL', 'Camunda', 'PostgreSQL', 'REST API'],
-      active: true,
+    skillsSectionText: {
+        label: 'Practice',
+        title: 'Tools matter when they support a decision.',
+        intro: 'Not a list of percentages: areas where I bring method and ownership.',
+        practices: [{
+            title: 'Backend systems',
+            text: 'Java, Spring Boot, REST APIs, and integrations built to remain observable and changeable.'
+        }, {
+            title: 'Data and performance',
+            text: 'PostgreSQL, queries, and time-based models treated as part of the product, not a last detail.'
+        }, {title: 'Delivery', text: 'Docker, tests, and repeatable environments for releases with fewer surprises.'}]
     },
-  ],
-  contactLinks: [
-    { label: 'Email', href: 'mailto:contact@matteobagnato.dev' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/matteo-bagnato/', external: true },
-    { label: 'GitHub', href: 'https://github.com/matteobagnato22', external: true },
-  ],
-  financeflow: {
-    topbarBack: '← Back to portfolio',
-    productLabel: 'Product · 2023',
-    eyebrowProduct: 'Finance Flow',
-    heroLine1: 'Finance',
-    heroLine2: 'Flow.',
-    heroLead:
-      'A platform that turns financial management into a readable, structured, decision-oriented system.',
-    ctaExplore: 'Explore the platform',
-    ctaArchitecture: 'Architecture',
-    visionEyebrow: 'Vision',
-    visionTitleLine1: 'Clear data.',
-    visionTitleLine2: 'Better decisions.',
-    visionParas: [
-      'Many tools let you record income and expenses, but few accurately tell you how your financial behavior changes over time.',
-      'FinanceFlow is built around the data: transactions, categories, calendar, and reports work together to create a readable, ordered operating environment that supports planning ahead.',
-      "The goal isn't just to record — it's to understand. And understanding means making better decisions.",
-    ],
-    featuresEyebrow: 'Features',
-    featuresTitle: 'What you can do with FinanceFlow',
-    featuresLead:
-      'Every area of the product is designed to simplify operational control, transaction reading, and understanding data over time.',
-    platformFeatures: [
-      {
-        index: '01',
-        title: 'Spending control',
-        description:
-          'Track every transaction and organize spending by category. Understand instantly where your money goes, month after month.',
-      },
-      {
-        index: '02',
-        title: 'Financial calendar',
-        description:
-          'View deadlines, recurring charges, and upcoming activity. Anticipate outflows and plan with greater clarity.',
-      },
-      {
-        index: '03',
-        title: 'Data analysis',
-        description:
-          'Dashboards and reports to spot spending patterns, monthly trends, and category distribution over time.',
-      },
-      {
-        index: '04',
-        title: 'Category management',
-        description:
-          'Flexible system to organize entries and keep the financial data structure consistent.',
-      },
-    ],
-    techEyebrow: 'Technology',
-    techTitle: 'Platform architecture',
-    architectureItems: [
-      {
-        label: 'Backend',
-        value: 'Java · Spring Boot',
-        description: 'REST APIs for stability and robust data handling.',
-      },
-      {
-        label: 'Frontend',
-        value: 'React',
-        description: 'Interface designed for instant data readability.',
-      },
-      {
-        label: 'Database',
-        value: 'Relational',
-        description: 'Structure optimized for time-based analysis and insights.',
-      },
-      {
-        label: 'Infrastructure',
-        value: 'Docker',
-        description: 'Isolated environments and fast, repeatable deployments.',
-      },
-    ],
-    audienceEyebrow: 'Audience',
-    audienceTitle: 'Who FinanceFlow is for',
-    audiences: [
-      {
-        title: 'Power users',
-        description:
-          'People who want to analyze their financial behavior over time and make data-driven decisions.',
-      },
-      {
-        title: 'Small teams',
-        description:
-          'Organizations that need a clear, shared view of their operating finances.',
-      },
-    ],
-    philosophyEyebrow: 'Philosophy',
-    philosophyQuote: '"The best financial decisions come from clear data."',
-    philosophyParas: [
-      'FinanceFlow isn\'t built only to record expenses — it transforms financial data into useful, actionable information.',
-      "The goal is to make the patterns that drive money management immediately readable, with an interface that <strong>requires no training</strong>.",
-    ],
-    ctaSectionEyebrow: 'Get started',
-    ctaTitleLine1: 'Take control',
-    ctaTitleLine2: 'of your finances.',
-    ctaBack: 'Back to projects',
-    ctaTryProduct: 'Try the product',
-    altDashboard: 'Dashboard',
-    altTransactions: 'Transactions',
-    altReport: 'Report',
-  },
+    experienceSectionText: {
+        label: 'Experience',
+        title: 'Systems with real consequences.',
+        intro: 'I work on enterprise applications for the Italian Public Administration, where reliability and performance are daily requirements.',
+        activeBadge: 'Current'
+    },
+    contactText: {
+        label: 'Contact',
+        title: 'Do you have a system that needs to become clearer?',
+        lead: 'Write to me: let’s discuss the problem before the technology.',
+        availability: 'Available for conversations and collaborations.'
+    },
+    projects: projectsEn,
+    experiences: [{
+        period: '2023 — present',
+        role: 'Software Developer',
+        company: 'Dedagroup · Rome (hybrid)',
+        description: 'I develop and evolve enterprise applications for the Italian Public Administration. I work on Java/Spring Boot backends, external integrations, SQL queries, and Camunda workflows across development, testing, release, and post-deploy support.',
+        tech: ['Java 17', 'Spring Boot', 'SQL', 'Camunda', 'Docker', 'PostgreSQL'],
+        active: true
+    }],
 };
-const dictionaries: Record<Lang, Dict> = { en, it };
 
+const dictionaries: Record<Lang, Dict> = {it, en};
 const STORAGE_KEY = 'portfolio.lang';
-
-type LangContextValue = {
-  lang: Lang;
-  setLang: (lang: Lang) => void;
-};
-
+type LangContextValue = { lang: Lang; setLang: (lang: Lang) => void };
 const LangContext = createContext<LangContextValue | null>(null);
 
-export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => {
-    if (typeof window === 'undefined') return 'en';
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    return stored === 'it' || stored === 'en' ? stored : 'en';
-  });
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    window.localStorage.setItem(STORAGE_KEY, lang);
-    document.documentElement.lang = lang;
-  }, [lang]);
-
-  const value = useMemo<LangContextValue>(() => ({ lang, setLang: setLangState }), [lang]);
-
-  return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
+export function LangProvider({children}: { children: ReactNode }) {
+    const [lang, setLangState] = useState<Lang>(() => (window.localStorage.getItem(STORAGE_KEY) === 'it' ? 'it' : 'en'));
+    useEffect(() => {
+        window.localStorage.setItem(STORAGE_KEY, lang);
+        document.documentElement.lang = lang;
+    }, [lang]);
+    const value = useMemo(() => ({lang, setLang: setLangState}), [lang]);
+    return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
 }
 
-export function useLang(): LangContextValue {
-  const ctx = useContext(LangContext);
-  if (!ctx) throw new Error('useLang must be used inside LangProvider');
-  return ctx;
+export function useLang() {
+    const value = useContext(LangContext);
+    if (!value) throw new Error('Missing LangProvider');
+    return value;
 }
 
-export function useT(): Dict {
-  const { lang } = useLang();
-  return dictionaries[lang];
+export function useT() {
+    return dictionaries[useLang().lang];
 }
-
-export const tickerItems = sharedTickerItems;

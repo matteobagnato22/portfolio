@@ -3,32 +3,19 @@ export type NavItem = {
   label: string;
 };
 
-export type Stat = {
-  value: string;
-  sup: string
-  label: string;
-};
-
-export type SkillBar = {
-  label: string;
-  value: number;
-  tone: 'blue' | 'orange' | 'green';
-};
-
-export type GitCommit = {
-  hash: string;
-  tag?: string;
-  message: string;
-};
-
 export type Project = {
   id: string;
   title: string;
-  kind: 'Fullstack' | 'Backend' | 'Frontend';
-  description: string;
+  kind: string;
+  status: string;
+  problem: string;
+  role: string;
+  decisions: string[];
+  outcome: string;
   tech: string[];
-  href: string;
-  commits?: GitCommit[];
+  href?: string;
+  demoHref?: string;
+  image?: 'home' | 'transactions' | 'report';
 };
 
 export type Experience = {
