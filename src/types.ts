@@ -15,7 +15,7 @@ export type Project = {
   tech: string[];
   href?: string;
   demoHref?: string;
-  image?: 'home' | 'transactions' | 'report';
+  linkNote?: string;
 };
 
 export type Experience = {
@@ -31,4 +31,9 @@ export type ContactLink = {
   label: string;
   href: string;
   external?: boolean;
+};
+
+export type PageMeta = {
+  title: string;
+  description: string;
 };

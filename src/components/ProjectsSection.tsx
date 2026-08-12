@@ -1,5 +1,4 @@
 import {useT} from '../i18n';
-import homeImage from '../assets/financeflow/home.png';
 import {SectionHeader} from './SectionHeader';
 
 export function ProjectsSection() {
@@ -10,14 +9,10 @@ export function ProjectsSection() {
             <div className="project-list">
                 {projects.map((project, index) => (
                     <article className={`project-entry ${index === 0 ? 'project-featured' : ''}`} key={project.id}>
-                        <div className="project-marker" aria-hidden="true">{project.id}</div>
                         <div className="project-main">
-                            <div className="project-meta"><span>{project.kind}</span><span>{project.status}</span></div>
+                            <div className="project-meta"><span>{project.id}</span><span>{project.kind}</span><span>{project.status}</span></div>
                             <h3>{project.title}</h3>
                             <p className="project-problem">{project.problem}</p>
-                            {project.image ?
-                                <img className="project-image" src={homeImage} alt="FinanceFlow dashboard" width="1600"
-                                     height="1000" loading="lazy"/> : null}
                             <div className="project-details">
                                 <div><span className="detail-label">{t.decisions}</span>
                                     <ul>{project.decisions.map((decision) => <li key={decision}>{decision}</li>)}</ul>
@@ -26,11 +21,11 @@ export function ProjectsSection() {
                             </div>
                             <div className="project-actions">
                                 {project.href ? <a className="text-link" href={project.href}>{t.caseStudy}</a> : null}
-                                {project.demoHref ? <a className="text-link" href={project.demoHref} target="_blank"
-                                                       rel="noreferrer">{t.demo}</a> : null}
+                                {!project.href && project.demoHref ? <a className="text-link" href={project.demoHref} target="_blank" rel="noreferrer">{t.demo}</a> : null}
+                                {!project.href && !project.demoHref ? <p className="project-link-note">{project.linkNote ?? t.noPublicDemo}</p> : null}
                             </div>
                         </div>
-                        <aside className="project-note"><span>Ruolo</span><p>{project.role}</p>
+                        <aside className="project-note"><span>{t.role}</span><p>{project.role}</p>
                             <div className="tech-list">{project.tech.map((tech) => <span
                                 key={tech}>{tech}</span>)}</div>
                         </aside>
