@@ -83,8 +83,8 @@ const projectsIt: Project[] = [
     status: 'Case study',
     problem: 'Rendere la gestione finanziaria leggibile, senza trasformarla in una sequenza di dati isolati.',
     role: 'Progettazione e sviluppo end-to-end.',
-    decisions: ['Dati e flussi al centro dell’interfaccia.', 'Backend Spring Boot e API REST separati.', 'Report, calendario e transazioni come un unico sistema.'],
-    outcome: 'Una piattaforma dimostrabile con dashboard, analisi e un’architettura pensata per evolvere.',
+    decisions: ['Dati e flussi al centro dell\'interfaccia.', 'Backend Spring Boot e API REST separati.', 'Report, calendario e transazioni come un unico sistema.'],
+    outcome: 'Una piattaforma dimostrabile con dashboard, analisi e un\'architettura pensata per evolvere.',
     tech: ['Java 17', 'Spring Boot', 'React', 'PostgreSQL', 'Docker'],
     href: '/financeflow',
     demoHref: 'https://newdemo-financeflow.matteobagnato.dev/',
@@ -180,7 +180,7 @@ const projectsEn: Project[] = [
 ];
 
 const experiencesIt: Experience[] = [{
-  period: '2023 — oggi',
+  period: '2023 - oggi',
   role: 'Software Developer',
   company: 'Dedagroup · Roma (ibrido)',
   description: 'Sviluppo ed evolvo applicazioni enterprise per la Pubblica Amministrazione. Lavoro su backend Java/Spring Boot, integrazioni esterne, query SQL e workflow Camunda, seguendo sviluppo, test, rilascio e supporto post-deploy.',
@@ -189,7 +189,7 @@ const experiencesIt: Experience[] = [{
 }];
 
 const experiencesEn: Experience[] = [{
-  period: '2023 — present',
+  period: '2023 - present',
   role: 'Software Developer',
   company: 'Dedagroup · Rome (hybrid)',
   description: 'I develop and evolve enterprise applications for the Italian Public Administration. I work on Java/Spring Boot backends, external integrations, SQL queries, and Camunda workflows across development, testing, release, and post-deploy support.',
@@ -204,44 +204,44 @@ const it: Dictionary = {
     menuLabel: 'Apri navigazione',
     closeMenuLabel: 'Chiudi navigazione',
     languageLabel: 'Lingua',
-    switchToIt: 'Passa all’italiano',
-    switchToEn: 'Passa all’inglese',
+    switchToIt: 'Passa all\'italiano',
+    switchToEn: 'Passa all\'inglese',
     skipToContent: 'Vai al contenuto',
     footerCopyright: '© 2026 Matteo Bagnato',
     footerLocation: 'Roma, IT',
   },
   pageMeta: {
-    home: { title: 'Matteo Bagnato — Software Developer', description: 'Software developer per sistemi chiari, manutenibili e pronti a reggere problemi reali.' },
-    financeflow: { title: 'FinanceFlow — Case study di Matteo Bagnato', description: 'Case study di FinanceFlow: dati finanziari, dashboard e decisioni progettati come un unico sistema.' },
-    notFound: { title: 'Pagina non trovata — Matteo Bagnato', description: 'La pagina richiesta non esiste.' },
+    home: { title: 'Matteo Bagnato - Software Developer', description: 'Software developer per sistemi chiari, manutenibili e pronti a reggere problemi reali.' },
+    financeflow: { title: 'FinanceFlow - Case study di Matteo Bagnato', description: 'Case study di FinanceFlow: dati finanziari, dashboard e decisioni progettati come un unico sistema.' },
+    notFound: { title: 'Pagina non trovata - Matteo Bagnato', description: 'La pagina richiesta non esiste.' },
   },
   navItems: [{ href: '#work', label: 'Lavori' }, { href: '#approach', label: 'Approccio' }, { href: '#experience', label: 'Esperienza' }, { href: '#contact', label: 'Contatti' }],
   heroText: {
     kicker: 'Software developer · Roma',
-    title: 'Costruisco software che regge quando il problema diventa reale.',
+    title: 'Sviluppo sistemi che funzionano quando serve davvero.',
     ctaContact: 'Parliamone',
   },
   projectsSectionText: {
-    label: 'Lavori selezionati',
-    title: 'Il prodotto prima del rumore.',
-    intro: 'Quattro sistemi diversi, raccontati attraverso problemi, vincoli e decisioni tecniche.',
+    label: 'Lavori',
+    title: 'Cosa ho costruito e perché.',
+    intro: 'Quattro sistemi nati da problemi reali. Raccontati attraverso cosa cercavo di risolvere e come ho scelto di farlo.',
     caseStudy: 'Leggi il case study',
     demo: 'Apri la demo',
-    overview: 'Panoramica',
-    decisions: 'Decisioni',
-    outcome: 'Esito',
-    role: 'Ruolo',
-    noPublicDemo: 'Nessuna demo pubblica',
+    overview: 'Contesto',
+    decisions: 'Come ho scelto',
+    outcome: 'Quello che è venuto fuori',
+    role: 'Mio ruolo',
+    noPublicDemo: 'Demo non pubblica',
   },
   aboutSectionText: {
-    label: 'Metodo',
-    title: 'Capire prima di aggiungere.',
-    paragraphs: ['Lavoro bene nei sistemi che hanno già una storia: leggo i flussi, individuo i punti fragili e intervengo senza spezzare ciò che funziona.', 'Mi interessa il confine tra dettaglio tecnico e utilità concreta. Architettura, query, integrazioni e interfacce devono rendere il lavoro delle persone più leggibile, non più complicato.'],
+    label: 'Come lavoro',
+    title: 'Capire il sistema prima di cambiarlo.',
+    paragraphs: ['Preferisco lavorare in sistemi che già funzionano e che devo migliorare. Leggo il codice, seguo i flussi, trovo dove crepa. Intervengo senza distruggere quello che già regge.', 'Mi importa il confine tra tecnico e utile. Le architetture, le query, le integrazioni devono servire a rendere il lavoro delle persone più comprensibile. Non più complicato.'],
   },
   skillsSectionText: {
-    label: 'Pratica',
-    title: 'Aree in cui porto metodo e responsabilità.',
-    practices: [{ title: 'Sistemi backend', text: 'Java, Spring Boot, API REST e integrazioni costruite per restare osservabili e modificabili.' }, { title: 'Dati e performance', text: 'PostgreSQL, query e modelli temporali trattati come parte del prodotto, non come dettaglio finale.' }, { title: 'Consegna', text: 'Docker, test e ambienti ripetibili per arrivare al rilascio con meno sorprese.' }],
+    label: 'Quello che faccio',
+    title: 'Tre aree dove mi sento solido.',
+    practices: [{ title: 'Backend', text: 'Java, Spring Boot, API REST. Costruisco servizi che si capisce cosa fanno e si riesce a cambiarli senza paura.' }, { title: 'Dati', text: 'PostgreSQL, SQL, modelli temporali. Li tratto come parte del prodotto, non come dettaglio che arriva alla fine.' }, { title: 'Rilascio', text: 'Docker, test, ambienti che si replicano. Arrivare a produzione senza sorprese.' }],
   },
   experienceSectionText: {
     label: 'Esperienza',
@@ -251,9 +251,9 @@ const it: Dictionary = {
   },
   contactText: {
     label: 'Contatto',
-    title: 'Hai un sistema da rendere più chiaro?',
-    lead: 'Scrivimi: parliamo del problema prima ancora della tecnologia.',
-    availability: 'Disponibile per confronti e collaborazioni.',
+    title: 'Se stai cercando qualcuno per un lavoro tecnico, contattami.',
+    lead: 'Descrivimi il problema e il contesto. Parliamo di quello, non della tecnologia.',
+    availability: 'Aperto a progetti e collaborazioni.',
   },
   projects: projectsIt,
   experiences: experiencesIt,
@@ -261,28 +261,69 @@ const it: Dictionary = {
   financeflow: {
     back: 'Torna ai lavori',
     label: 'Case study · FinanceFlow',
-    title: 'Trasformare dati finanziari in decisioni leggibili.',
-    lead: 'Un prodotto personale che unisce registrazione, calendario e report in un ambiente operativo coerente.',
+    title: 'Da un foglio di calcolo a un sistema che si capisce.',
+    lead: 'Ho costruito un prodotto personale per non perdere il controllo sui miei soldi. Registrazione, calendario e analisi che parlano una stessa lingua.',
     contact: 'Parliamone',
     demo: 'Apri la demo',
     overviewLabel: 'Contesto',
-    overviewTitle: 'Non basta registrare: bisogna poter capire.',
-    overview: ['FinanceFlow nasce dall’idea che la gestione personale non debba essere una successione di dati isolati.', 'Transazioni, categorie, calendario e report sono stati progettati come parti dello stesso percorso: registrare, leggere, confrontare, decidere.'],
-    decisionsLabel: 'Decisioni di progetto',
-    decisionsTitle: 'Dare struttura prima di aggiungere funzionalità.',
-    decisions: [{ title: 'Un modello temporale', text: 'Le operazioni e gli aggregati rendono leggibile l’evoluzione nel tempo, non solo il saldo di oggi.' }, { title: 'Un’interfaccia operativa', text: 'Dashboard, calendario e report sono punti di vista sullo stesso dato, non moduli indipendenti.' }, { title: 'Un rilascio ripetibile', text: 'Containerizzazione e servizi separati mantengono sviluppo e deploy comprensibili.' }],
+    overviewTitle: 'Scrivere un numero non serve se non puoi capire cosa significa.',
+    overview: ['Ho iniziato annotando operazioni su un foglio. Dopo un po\' è diventato caos: sapevo quanto avevo, ma non capivo dove andavano i soldi o se potevo permettermi qualcosa.', 'Volevo un posto dove registrare movimenti, vederli nel tempo, confrontarli per periodo, capire i pattern. Un unico flusso: scrivi, leggi, confronta, decidi.'],
+    decisionsLabel: 'Scelte progettuali',
+    decisionsTitle: 'Le principali decisioni prese durante lo sviluppo.',
+    decisions: [
+      {
+        title: 'Trattare il tempo come parte del dominio',
+        text: 'Le transazioni non rappresentano soltanto lo stato attuale delle finanze. Ho strutturato il modello per analizzarne l’evoluzione, confrontare periodi diversi e individuare pattern ricorrenti.'
+      },
+      {
+        title: 'Mantenere una fonte dati coerente',
+        text: 'Dashboard, calendario e report sono rappresentazioni diverse delle stesse informazioni. Le elaborazioni partono quindi dallo stesso modello, evitando duplicazioni e risultati incoerenti tra le varie sezioni.'
+      },
+      {
+        title: 'Separare le responsabilità',
+        text: 'Ho mantenuto backend, frontend e database come componenti distinti, con confini espliciti. Questo rende più semplice modificare, testare e distribuire ogni parte del sistema.'
+      }
+    ],
+
     architectureLabel: 'Architettura',
-    architectureTitle: 'Una base semplice da estendere.',
-    architecture: [{ label: 'Backend', value: 'Java · Spring Boot', text: 'API REST, servizi applicativi e regole di dominio.' }, { label: 'Frontend', value: 'React · TypeScript', text: 'Interfaccia focalizzata sulla lettura del dato.' }, { label: 'Dati', value: 'PostgreSQL', text: 'Modello relazionale per operazioni e analisi temporali.' }, { label: 'Consegna', value: 'Docker', text: 'Ambienti isolati e ripetibili.' }],
+    architectureTitle: 'Struttura tecnica del progetto.',
+    architecture: [
+      {
+        label: 'Backend',
+        value: 'Java · Spring Boot',
+        text: 'Espone API REST e concentra le regole di dominio, dalla gestione delle transazioni al calcolo delle ricorrenze e delle statistiche.'
+      },
+      {
+        label: 'Frontend',
+        value: 'React · TypeScript',
+        text: 'Gestisce l’interazione e la rappresentazione dei dati, lasciando al backend la business logic.'
+      },
+      {
+        label: 'Database',
+        value: 'PostgreSQL',
+        text: 'Conserva transazioni, categorie, strumenti di pagamento e dati storici attraverso un modello relazionale.'
+      },
+      {
+        label: 'Deployment',
+        value: 'Docker · Nginx',
+        text: 'I servizi vengono eseguiti in container e pubblicati tramite reverse proxy, mantenendo una configurazione riproducibile tra gli ambienti.'
+      }
+    ],
+
     interfaceLabel: 'Interfaccia',
-    interfaceTitle: 'La complessità resta nei dati, non nel gesto.',
-    interfaceText: 'Il prodotto copre tre livelli della stessa esperienza: quadro generale, operatività quotidiana e lettura retrospettiva.',
-    constraintsLabel: 'Vincoli e apprendimento',
-    constraintsTitle: 'Le parti che richiedono più attenzione.',
-    constraints: ['Mantenere le analisi temporali veloci quando cresce lo storico.', 'Evitare che il reporting perda la chiarezza operativa.', 'Far evolvere API e interfaccia senza rompere i flussi esistenti.'],
+    interfaceTitle: 'Tre modi per leggere gli stessi dati.',
+    interfaceText: 'La dashboard sintetizza la situazione generale, il calendario permette di osservare entrate e spese giorno per giorno, mentre i report confrontano periodi e abitudini di spesa. Le tre viste utilizzano lo stesso modello, ma rispondono a domande diverse.',
+
+    constraintsLabel: 'Problemi affrontati',
+    constraintsTitle: 'Gli aspetti che hanno richiesto più attenzione.',
+    constraints: [
+      'Con la crescita dello storico, alcune query temporali e aggregazioni diventano più costose. Ho lavorato sulla struttura delle query e sugli indici per mantenere tempi di risposta prevedibili.',
+      'Le metriche finanziarie devono essere verificabili: una query può restituire un risultato plausibile anche quando la logica è sbagliata. Per questo i casi limite e i test sui calcoli sono particolarmente importanti.',
+      'L’evoluzione delle API deve rimanere compatibile con i diversi client. Contratti chiari, validazione e test di integrazione riducono il rischio di introdurre regressioni.'
+    ],
     closingLabel: 'Prossimo passo',
-    closingTitle: 'Un buon sistema parte da una domanda ben posta.',
-    closingLead: 'Se stai lavorando a un prodotto o a un processo difficile da leggere, confrontiamoci.',
+    closingTitle: 'Cosa ho imparato da questo lavoro.',
+    closingLead: 'Un sistema solido nasce dall\'idea, non dal codice. Se sai bene cosa stai risolvendo e perché, il resto viene facile. Se non lo sai, nessuna architettura ti salva.',
   },
   notFound: { label: 'Errore 404', title: 'Questa pagina non esiste.', text: 'Il percorso richiesto non porta a un contenuto pubblicato.', back: 'Torna al portfolio' },
 };
@@ -301,37 +342,37 @@ const en: Dictionary = {
     footerLocation: 'Rome, IT',
   },
   pageMeta: {
-    home: { title: 'Matteo Bagnato — Software Developer', description: 'Software developer building clear, maintainable systems that hold when problems become real.' },
-    financeflow: { title: 'FinanceFlow — Case study by Matteo Bagnato', description: 'FinanceFlow case study: financial data, dashboards, and decisions designed as one coherent system.' },
-    notFound: { title: 'Page not found — Matteo Bagnato', description: 'The requested page does not exist.' },
+    home: { title: 'Matteo Bagnato - Software Developer', description: 'Software developer building clear, maintainable systems that hold when problems become real.' },
+    financeflow: { title: 'FinanceFlow - Case study by Matteo Bagnato', description: 'FinanceFlow case study: financial data, dashboards, and decisions designed as one coherent system.' },
+    notFound: { title: 'Page not found - Matteo Bagnato', description: 'The requested page does not exist.' },
   },
   navItems: [{ href: '#work', label: 'Work' }, { href: '#approach', label: 'Approach' }, { href: '#experience', label: 'Experience' }, { href: '#contact', label: 'Contact' }],
   heroText: {
     kicker: 'Software developer · Rome',
-    title: 'I build software that holds when the problem becomes real.',
-    ctaContact: 'Start a conversation',
+    title: 'I build software that works when it actually has to.',
+    ctaContact: 'Let\'s talk',
   },
   projectsSectionText: {
-    label: 'Selected work',
-    title: 'The product before the noise.',
-    intro: 'Four different systems, told through problems, constraints, and technical decisions.',
+    label: 'Work',
+    title: 'What I\'ve built and why.',
+    intro: 'Four systems born from real problems. Told through what I was trying to solve and how I chose to do it.',
     caseStudy: 'Read the case study',
     demo: 'Open the demo',
-    overview: 'Overview',
-    decisions: 'Decisions',
-    outcome: 'Outcome',
-    role: 'Role',
-    noPublicDemo: 'No public demo',
+    overview: 'Context',
+    decisions: 'How I chose',
+    outcome: 'What came out',
+    role: 'My role',
+    noPublicDemo: 'Demo not public',
   },
   aboutSectionText: {
-    label: 'Method',
-    title: 'Understand before adding.',
-    paragraphs: ['I work well in systems that already have a history: I read the flows, find fragile points, and improve them without breaking what works.', 'I care about the boundary between technical detail and practical value. Architecture, queries, integrations, and interfaces should make people’s work easier to read, not harder.'],
+    label: 'How I work',
+    title: 'Read the system before you change it.',
+    paragraphs: ['I prefer working in systems that are already running and that need to get better. I read the code, follow the flows, find where it breaks. I fix things without destroying what already works.', 'I care about the line between technical and useful. Architecture, queries, integrations should make people\'s work easier to understand. Not harder.'],
   },
   skillsSectionText: {
-    label: 'Practice',
-    title: 'Areas where I bring method and ownership.',
-    practices: [{ title: 'Backend systems', text: 'Java, Spring Boot, REST APIs, and integrations built to remain observable and changeable.' }, { title: 'Data and performance', text: 'PostgreSQL, queries, and time-based models treated as part of the product, not a last detail.' }, { title: 'Delivery', text: 'Docker, tests, and repeatable environments for releases with fewer surprises.' }],
+    label: 'What I do',
+    title: 'Three areas where I feel solid.',
+    practices: [{ title: 'Backend', text: 'Java, Spring Boot, REST APIs. I build services where you can tell what they do and change them without fear.' }, { title: 'Data', text: 'PostgreSQL, SQL, time-based models. I treat them as part of the product, not something that arrives last.' }, { title: 'Release', text: 'Docker, tests, environments that replicate. Getting to production without surprises.' }],
   },
   experienceSectionText: {
     label: 'Experience',
@@ -341,9 +382,9 @@ const en: Dictionary = {
   },
   contactText: {
     label: 'Contact',
-    title: 'Do you have a system that needs to become clearer?',
-    lead: 'Write to me: let’s discuss the problem before the technology.',
-    availability: 'Available for conversations and collaborations.',
+    title: 'Looking for someone to work on a technical problem?',
+    lead: 'Describe the problem and the context. Let\'s talk about that, not the technology.',
+    availability: 'Open to projects and collaborations.',
   },
   projects: projectsEn,
   experiences: experiencesEn,
@@ -351,30 +392,72 @@ const en: Dictionary = {
   financeflow: {
     back: 'Back to selected work',
     label: 'Case study · FinanceFlow',
-    title: 'Turning financial data into readable decisions.',
-    lead: 'A personal product that brings recording, calendar, and reporting into one coherent operating environment.',
+    title: 'From a spreadsheet to a system that makes sense.',
+    lead: 'I built a personal product so I wouldn\'t lose track of my money. Recording, calendar, and analytics that speak the same language.',
     contact: 'Start a conversation',
     demo: 'Open the demo',
     overviewLabel: 'Context',
-    overviewTitle: 'Recording is not enough: the data must become understandable.',
-    overview: ['FinanceFlow started from the idea that personal finance should not be a sequence of isolated numbers.', 'Transactions, categories, calendar, and reports were designed as parts of the same path: record, read, compare, decide.'],
-    decisionsLabel: 'Design decisions',
-    decisionsTitle: 'Create structure before adding features.',
-    decisions: [{ title: 'A time-based model', text: 'Operations and aggregates make change over time readable, not just today’s balance.' }, { title: 'An operational interface', text: 'Dashboard, calendar, and reports are views of the same data, not separate modules.' }, { title: 'A repeatable release', text: 'Containerized, separated services keep development and deployment understandable.' }],
+    overviewTitle: 'Writing down a number is useless if you can\'t understand what it means.',
+    overview: ['I started tracking money in a notebook. After a while it became chaos: I knew my balance, but had no idea where the money was going or if I could afford something.', 'I wanted one place where I could record transactions, see them over time, compare by period, notice patterns. One flow: write, read, compare, decide.'],
+    decisionsLabel: 'Engineering decisions',
+    decisionsTitle: 'The main decisions I made while building the project.',
+    decisions: [
+      {
+        title: 'Treating time as part of the domain',
+        text: 'Transactions do not only describe the current financial position. I designed the data model to track changes over time, compare different periods, and identify recurring patterns.'
+      },
+      {
+        title: 'Maintaining a single source of truth',
+        text: 'The dashboard, calendar, and reports are different representations of the same information. They are built on a shared data model to avoid duplication and inconsistent results across the application.'
+      },
+      {
+        title: 'Keeping responsibilities separate',
+        text: 'I kept the backend, frontend, and database as distinct components with clear boundaries. This makes each part of the system easier to change, test, and deploy independently.'
+      }
+    ],
+
     architectureLabel: 'Architecture',
-    architectureTitle: 'A simple base that can grow.',
-    architecture: [{ label: 'Backend', value: 'Java · Spring Boot', text: 'REST APIs, application services, and domain rules.' }, { label: 'Frontend', value: 'React · TypeScript', text: 'An interface focused on reading the data.' }, { label: 'Data', value: 'PostgreSQL', text: 'A relational model for operations and time-based analysis.' }, { label: 'Delivery', value: 'Docker', text: 'Isolated and repeatable environments.' }],
+    architectureTitle: 'The project’s technical structure.',
+    architecture: [
+      {
+        label: 'Backend',
+        value: 'Java · Spring Boot',
+        text: 'Exposes REST APIs and contains the domain rules, from transaction management to recurring payments and financial analytics.'
+      },
+      {
+        label: 'Frontend',
+        value: 'React · TypeScript',
+        text: 'Handles user interaction and data presentation, while keeping business logic within the backend.'
+      },
+      {
+        label: 'Database',
+        value: 'PostgreSQL',
+        text: 'Stores transactions, categories, payment methods, and historical data through a relational model.'
+      },
+      {
+        label: 'Deployment',
+        value: 'Docker · Nginx',
+        text: 'Services run in containers and are exposed through a reverse proxy, providing a reproducible configuration across environments.'
+      }
+    ],
+
     interfaceLabel: 'Interface',
-    interfaceTitle: 'Complexity belongs in the data, not in the gesture.',
-    interfaceText: 'The product covers three levels of the same experience: the overview, daily operations, and retrospective reading.',
-    constraintsLabel: 'Constraints and learning',
-    constraintsTitle: 'The parts that need the most care.',
-    constraints: ['Keep time-based analysis fast as history grows.', 'Keep reporting operationally clear.', 'Evolve APIs and interfaces without breaking existing flows.'],
+    interfaceTitle: 'Three ways to explore the same data.',
+    interfaceText: 'The dashboard provides an overview, the calendar shows income and expenses day by day, and the reports compare periods and spending habits. Each view uses the same underlying model while answering a different set of questions.',
+
+    constraintsLabel: 'Challenges',
+    constraintsTitle: 'The areas that required the most attention.',
+    constraints: [
+      'As the transaction history grows, time-based queries and aggregations become more expensive. I worked on query design and indexing to maintain predictable response times.',
+      'Financial metrics need to be verifiable: an incorrect query can still return plausible results. Edge cases and automated tests are therefore especially important.',
+      'API changes must remain compatible with multiple clients. Clear contracts, input validation, and integration tests help reduce the risk of regressions.'
+    ],
     closingLabel: 'Next step',
-    closingTitle: 'A good system starts with a well-formed question.',
-    closingLead: 'If you are working on a product or process that is difficult to read, let’s compare notes.',
+    closingTitle: 'What I learned from this.',
+    closingLead: 'A solid system starts with a clear idea, not code. If you know what you\'re solving and why, the rest comes easy. If you don\'t, no architecture saves you.',
   },
   notFound: { label: '404 error', title: 'This page does not exist.', text: 'The requested path does not lead to published content.', back: 'Back to the portfolio' },
+
 };
 
 const dictionaries: Record<Lang, Dictionary> = { it, en };
