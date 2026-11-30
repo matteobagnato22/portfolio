@@ -1,13 +1,11 @@
 import { useEffect } from 'react';
 import { FinanceFlowProduct } from './pages/FinanceFlowProduct';
-import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
-import { ProjectsSection } from './components/ProjectsSection';
-import { SkillsSection } from './components/SkillsSection';
+import { OtherProjects, ProjectsSection } from './components/ProjectsSection';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { useLang, useT } from './i18n';
 import { normalizePath, resolveRoute } from './routes';
@@ -35,7 +33,7 @@ function updateCanonical(href: string) {
 }
 
 export default function App() {
-  const t = useT();
+  const { pageMeta, notFound, siteText } = useT();
   const { lang } = useLang();
   const route = resolveRoute(window.location.pathname);
 
@@ -45,7 +43,7 @@ export default function App() {
       window.history.replaceState(null, '', `${normalizedPath}${window.location.search}${window.location.hash}`);
     }
 
-    const meta = route === 'financeflow' ? t.pageMeta.financeflow : route === 'not-found' ? t.pageMeta.notFound : t.pageMeta.home;
+    const meta = route === 'financeflow' ? pageMeta.financeflow : route === 'not-found' ? notFound : pageMeta.home;
     const canonicalPath = route === 'financeflow' ? '/financeflow' : route === 'not-found' ? '/404' : '/';
     document.title = meta.title;
     document.documentElement.lang = lang;
@@ -56,21 +54,25 @@ export default function App() {
     updateMeta('property', 'og:url', `${SITE_URL}${canonicalPath}`);
     updateMeta('property', 'og:locale', document.documentElement.lang === 'it' ? 'it_IT' : 'en_US');
     updateCanonical(`${SITE_URL}${canonicalPath}`);
-  }, [lang, route, t]);
+  }, [lang, route, pageMeta, notFound]);
+
+  useEffect(() => {
+    if (route !== 'home') return;
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, [route]);
 
   if (route === 'financeflow') return <FinanceFlowProduct />;
   if (route === 'not-found') return <NotFoundPage />;
 
   return (
     <>
-      <a className="skip-link" href="#main-content">{t.siteText.skipToContent}</a>
+      <a className="skip-link" href="#main-content">{siteText.skipToContent}</a>
       <Navbar />
-      <main id="main-content">
+      <main id="main-content" className="shell" tabIndex={-1}>
         <Hero />
         <ProjectsSection />
-        <AboutSection />
-        <SkillsSection />
         <ExperienceSection />
+        <OtherProjects />
         <ContactSection />
       </main>
       <Footer />

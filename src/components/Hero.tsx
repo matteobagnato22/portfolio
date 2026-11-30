@@ -1,15 +1,17 @@
-import { useT } from '../i18n';
+import { emailAddress, siteName, useT } from '../i18n';
+import { ProfileLink } from './ContactSection';
 
 export function Hero() {
-  const { heroText } = useT();
+  const { intro } = useT();
+
   return (
-    <section id="top" className="hero">
-      <div className="hero-copy hero-inner">
-        <p className="kicker">{heroText.kicker}</p>
-        <h1>{heroText.title}</h1>
-        <div className="hero-actions">
-          <a className="button button-primary" href="#contact">{heroText.ctaContact}</a>
-        </div>
+    <section id="top" className="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">{siteName}</h1>
+      <p className="lede">{intro.text}</p>
+      <div className="link-row">
+        <a className="action" href={'mailto:' + emailAddress}>{intro.email}</a>
+        <ProfileLink name="GitHub" />
+        <ProfileLink name="LinkedIn" />
       </div>
     </section>
   );

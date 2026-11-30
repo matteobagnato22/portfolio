@@ -1,5 +1,6 @@
-import { useT } from '../i18n';
+import { siteName, useT } from '../i18n';
+
 export function Footer() {
   const { siteText } = useT();
-  return <footer className="site-footer"><span>{siteText.footerCopyright}</span><span>{siteText.footerLocation}</span></footer>;
+  return <footer className="shell site-footer"><span>© 2026 {siteName}</span><span>{siteText.location}</span></footer>;
 }
