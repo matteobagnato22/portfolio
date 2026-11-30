@@ -13,8 +13,8 @@ Il sito presenta il lavoro di Matteo Bagnato, sviluppatore software a Roma. Si r
 
 ## Sistema visivo
 
-- Palette scura monocromatica, linee sottili e una superficie distinta per il progetto in evidenza. Le pagine React condividono le variabili in `src/styles.css`.
-- D-DIN Regular e Bold sono serviti localmente. I titoli usano maiuscole e minuscole naturali. I paragrafi lunghi hanno una larghezza di lettura dedicata.
+- Direzione Blackframe: nero, bianco e grigi, con linee sottili che scandiscono le sezioni. FinanceFlow occupa una riga editoriale aperta. Le pagine React condividono le variabili CSS.
+- D-DIN Regular e Bold sono serviti localmente. Titoli, navigazione e azioni usano il maiuscolo tipografico. Le azioni principali di contatto e demo recuperano il profilo a pillola. I paragrafi lunghi hanno una larghezza di lettura dedicata.
 - La composizione parte da una colonna. Su schermi più larghi, esperienza e lista progetti affiancano titolo e descrizione. L’altezza delle sezioni segue il contenuto.
 - Il movimento è limitato al riscontro sui controlli e rispetta la preferenza di movimento ridotto.
 
