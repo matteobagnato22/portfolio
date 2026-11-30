@@ -1,3 +1,5 @@
+import { notFoundCopy } from './notFoundCopy';
+
 type AssetFetcher = {
   fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
 };
@@ -23,10 +25,9 @@ function withSecurityHeaders(response: Response, pathname: string): Response {
 
 function notFoundResponse(request: Request): Response {
   const italian = request.headers.get('Accept-Language')?.toLowerCase().startsWith('it') ?? false;
-  const copy = italian
-    ? { lang: 'it', title: 'Pagina non trovata — Matteo Bagnato', description: 'La pagina richiesta non esiste.', heading: 'Questa pagina non esiste.', detail: 'Il percorso richiesto non porta a contenuti pubblicati.', back: 'Torna al portfolio' }
-    : { lang: 'en', title: 'Page not found — Matteo Bagnato', description: 'The requested page does not exist.', heading: 'This page does not exist.', detail: 'The requested path does not lead to published content.', back: 'Back to the portfolio' };
-  return new Response(`<!doctype html><html lang="${copy.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${copy.title}</title><meta name="description" content="${copy.description}"></head><body><main><p>404 ERROR</p><h1>${copy.heading}</h1><p>${copy.detail}</p><a href="/">${copy.back}</a></main></body></html>`, {
+  const lang = italian ? 'it' : 'en';
+  const copy = notFoundCopy[lang];
+  return new Response(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${copy.title}</title><meta name="description" content="${copy.description}"></head><body><main><h1>${copy.heading}</h1><p><a href="/">${copy.back}</a></p></main></body></html>`, {
     status: 404,
     headers: { 'Content-Type': 'text/html; charset=UTF-8' },
   });
