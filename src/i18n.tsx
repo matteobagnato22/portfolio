@@ -34,7 +34,7 @@ const it: Dictionary = {
   "pageMeta": {
     "home": {
       "title": "Matteo Bagnato · Sviluppatore software",
-      "description": "Sviluppatore software a Roma. Lavoro su backend Java e Spring Boot, integrazioni e database."
+      "description": "Sviluppatore software a Roma. Lavoro su backend, integrazioni e database."
     },
     "financeflow": {
       "title": "FinanceFlow · Matteo Bagnato",
@@ -47,7 +47,7 @@ const it: Dictionary = {
     "Contatti"
   ],
   "intro": {
-    "text": "Sono uno sviluppatore software a Roma. Lavoro soprattutto su backend Java e Spring Boot, integrazioni tra applicazioni e database.",
+    "text": "Sono un software engineer a Roma. Lavoro soprattutto su backend, integrazioni tra sistemi e database.",
     "email": "Scrivimi"
   },
   "featured": {
@@ -57,7 +57,7 @@ const it: Dictionary = {
   },
   "experience": {
     "heading": "Esperienza",
-    "role": "Software developer in Dedagroup",
+    "role": "Software engineer in Deda",
     "period": "Dal 2023 · Roma, ibrido",
     "description": "Sviluppo applicazioni per la Pubblica Amministrazione. Mi occupo di backend Java e Spring Boot, integrazioni con sistemi esterni, query SQL e workflow Camunda. Seguo anche i test, i rilasci e il supporto dopo la messa in produzione.",
     "approach": "Quando intervengo su un’applicazione già in uso, parto dal codice e seguo il flusso che devo modificare. Voglio capire cosa succede oggi prima di decidere dove intervenire."
@@ -66,18 +66,18 @@ const it: Dictionary = {
     "heading": "Altri progetti",
     "items": [
       {
+        "title": "CoachTracker",
+        "status": "In sviluppo",
+        "description": "Piattaforma per personal trainer che centralizza schede di allenamento e storico dei progressi dei clienti. Strutturata con aree dedicate per utenti, coach e amministrazione. Progetto proprietario."
+      },
+      {
         "title": "LeaveManager",
-        "status": null,
+        "status": "Archiviato",
         "description": "Un calendario condiviso per ferie e permessi, con richieste, approvazioni e notifiche. Mi sono occupato di architettura e sviluppo full stack."
       },
       {
-        "title": "CoachTracker",
-        "status": "In sviluppo",
-        "description": "Un’app per personal trainer che riunisce schede di allenamento e storico dei progressi dei clienti. Lavoro sul backend, sulla dashboard amministrativa e sull’area utente."
-      },
-      {
         "title": "Ticketing System",
-        "status": "In sviluppo",
+        "status": "Archiviato",
         "description": "Un sistema per gestire le richieste di assistenza e seguirne priorità e SLA. Lavoro sul backend, sui permessi e sulla dashboard amministrativa."
       }
     ]
@@ -116,8 +116,8 @@ const en: Dictionary = {
   },
   "pageMeta": {
     "home": {
-      "title": "Matteo Bagnato · Software developer",
-      "description": "Software developer in Rome working with Java and Spring Boot backends, integrations, and databases."
+      "title": "Matteo Bagnato · Software engineer",
+      "description": "Software engineer in Rome working with backends, integrations, and databases."
     },
     "financeflow": {
       "title": "FinanceFlow · Matteo Bagnato",
@@ -130,7 +130,7 @@ const en: Dictionary = {
     "Contact"
   ],
   "intro": {
-    "text": "I’m a software developer based in Rome. I work mainly with Java and Spring Boot backends, integrations, and databases.",
+    "text": "I’m a software engineer based in Rome. I work mainly with backends, system integrations, and databases.",
     "email": "Email me"
   },
   "featured": {
@@ -140,27 +140,27 @@ const en: Dictionary = {
   },
   "experience": {
     "heading": "Experience",
-    "role": "Software developer at Dedagroup",
+    "role": "Software engineer at Deda",
     "period": "Since 2023 · Rome, hybrid",
-    "description": "I develop applications for Italy’s public administration. My work includes Java and Spring Boot backends, integrations with external systems, SQL queries, and Camunda workflows. I also work on testing, releases, and support after deployment.",
+    "description": "I develop applications for Italy’s public administration. My work includes Java and Spring Boot backends, system integrations, SQL queries, and Camunda workflows. I also work on testing, releases, and support after deployment.",
     "approach": "When I work on an application that’s already in use, I read the code and trace the workflow I need to change. That helps me decide where to make the change."
   },
   "otherProjects": {
     "heading": "Other projects",
     "items": [
       {
+        "title": "CoachTracker",
+        "status": "In development",
+        "description": "A personal trainer platform centralizing workout plans and client progress history, featuring dedicated user, coach, and admin portals. End-to-end proprietary project."
+      },
+      {
         "title": "LeaveManager",
-        "status": null,
+        "status": "Archived",
         "description": "A shared calendar for time off, with requests, approvals, and notifications. I worked on the application architecture and full stack development."
       },
       {
-        "title": "CoachTracker",
-        "status": "In development",
-        "description": "An app for personal trainers to manage workout plans and track client progress. I work on the backend, admin dashboard, and client area."
-      },
-      {
         "title": "Ticketing System",
-        "status": "In development",
+        "status": "Archived",
         "description": "A system for handling support requests and tracking priorities and SLAs. I work on the backend, permissions, and admin dashboard."
       }
     ]
